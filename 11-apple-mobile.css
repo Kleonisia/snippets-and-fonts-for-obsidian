@@ -1,0 +1,64 @@
+/* ---------------------------------------------------------------------------
+
+Obsidian - Apple Notes theme style override for Minimal Theme by @kepano.
+User interface replacement for Obsidian.
+
+Author: @LouwHopley
+
+Original Theme: https://github.com/kepano/obsidian-minimal
+*/
+
+body.is-mobile,
+body.is-mobile :is(.titlebar, .workspace, .workspace-ribbon) {
+  --text-normal: #DCDCDC;
+
+  --titlebar-background: #25211F;
+  --titlebar-background-focused: #25211F;
+  --titlebar-border-width: 1px;
+  --titlebar-border-color: #000000;
+  --titlebar-height: 40px;
+
+  --background-primary: #1E1E1E;
+  --background-secondary: #25211F;
+  --background-modifier-border: #000000;
+
+  --tab-outline-color: #000000;
+  --icon-color: #FFBD2B;
+  --icon-color-focused: #FFBD2B;
+
+  --nav-collapse-icon-color: #FFBD2B;
+  --nav-item-color: var(--text-normal);
+  --nav-item-size: var(--text-size);
+
+  --divider-color: #000000;
+  --divider-width: 0; /* Remove standard borders */
+
+  --interactive-accent: var(--icon-color);
+  --interactive-accent-hover: var(--icon-color);
+
+  --checkbox-color: var(--icon-color);
+  --checkbox-color-hover: var(--checkbox-color);
+}
+body.is-mobile,
+body.is-mobile :is(.workspace, .workspace-ribbon) {
+  --background-primary: #000000;
+  --background-secondary: #1C1C1E;
+
+  --text-size: 16px;
+  --font-text-size: 16px;
+  --font-adaptive-normal: 16px;
+}
+
+body.is-mobile .workspace-ribbon {
+  --icon-color: var(--tx2);
+  --icon-color-focused: var(--tx2);
+}
+
+body.is-mobile :is(.workspace-ribbon, .workspace-split),
+body.is-mobile .workspace-ribbon::before {
+  border-right: 1px solid #000000;
+}
+
+body.is-mobile .nav-folder-title-content {
+  font-weight: 500;
+}

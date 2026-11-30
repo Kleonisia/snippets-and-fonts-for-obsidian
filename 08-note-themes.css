@@ -1,0 +1,534 @@
+/* Shared game typography */
+:is(.minecraft, .osrs) {
+  --metadata-label-font: var(--font-text);
+  --metadata-input-font: var(--font-text);
+  --h1-weight: 0;
+  --h2-weight: 0;
+  --h3-weight: 0;
+  --h4-weight: 0;
+  --h5-weight: 0;
+  --h6-weight: 0;
+}
+
+/*------------------------------------------------------------------------------
+                      Minecraft Theme by CyanVoxel v1.1.1
+------------------------------------------------------------------------------*/
+
+:root {
+  --minecraft-green-primary: #52a535;
+  --minecraft-green-highlight: #86d562;
+  --minecraft-light-gray: #d0c5c0;
+  --minecraft-bg: #171615;
+}
+
+.minecraft {
+  --font-text: "Minecraftia", "Minecraft";
+  --h1-font: "Minecraft Title Cyrillic", "Minecrafter";
+  --page-color: var(--minecraft-bg);
+
+  --accent-color-trans: color-mix(
+    in srgb,
+    var(--minecraft-green-primary) 20%,
+    transparent
+  );
+  color-scheme: dark;
+  background-color: var(--minecraft-bg);
+  --text-normal: var(--minecraft-green-primary);
+  --text-muted: var(--minecraft-green-primary);
+  --checklist-done-color: var(--minecraft-green-primary);
+  --metadata-label-text-color: var(--minecraft-green-primary);
+  --tag-color: var(--minecraft-green-primary);
+  --link-color: var(--minecraft-green-primary);
+  --link-external-color: var(--minecraft-green-primary);
+  --link-unresolved-color: #e14a49;
+  --link-color-hover: var(--minecraft-green-highlight);
+  --metadata-input-text-color: var(--minecraft-green-primary);
+  --tag-background: color-mix(
+    in srgb,
+    var(--minecraft-green-primary) 20%,
+    transparent
+  );
+
+  --text-faint: color-mix(
+    in srgb,
+    var(--minecraft-green-primary) 50%,
+    transparent
+  );
+  --code-normal: var(--accent-color);
+  --code-background: color-mix(
+    in srgb,
+    var(--page-color) 80%,
+    black
+  ) !important;
+  --blockquote-border-color: var(--minecraft-green-primary);
+  --interactive-accent: var(--minecraft-green-primary);
+  --collapse-icon-color-collapsed: var(--minecraft-green-primary);
+  --checkbox-color: var(--minecraft-green-primary);
+  --checkbox-marker-color: var(--minecraft-bg);
+  --checkbox-color-hover: color-mix(
+    in srgb,
+    var(--minecraft-green-primary) 20%,
+    transparent
+  );
+  --checkbox-border-color: var(--minecraft-green-primary);
+  --list-marker-color: var(--minecraft-green-primary);
+  --embed-border-left: 2px solid var(--minecraft-green-primary);
+  --background-modifier-border-focus: var(--minecraft-green-highlight);
+  --background-modifier-border: color-mix(
+    in srgb,
+    var(--minecraft-green-primary) 20%,
+    transparent
+  );
+  --background-modifier-hover: color-mix(
+    in srgb,
+    var(--minecraft-green-primary) 20%,
+    transparent
+  );
+  --metadata-input-background-active: var(--accent-color-trans);
+
+  color: var(--minecraft-light-gray);
+  --hr-color: var(--minecraft-green-highlight);
+}
+.embed-minecraft img {
+  background-color: var(--minecraft-bg);
+}
+
+.minecraft .multi-select-pill-content {
+  padding-top: 8px;
+}
+
+.minecraft a {
+    text-decoration: none;
+}
+
+.minecraft .metadata-property-key {
+  padding-top: 8px;
+}
+
+.minecraft .metadata-input-text {
+  padding-top: 16px;
+  padding-bottom: 0;
+}
+
+.minecraft .text-button-label {
+  padding-top: 10px;
+}
+
+.minecraft .callout-title-inner {
+  padding-top: 6px;
+}
+
+.minecraft :is(h1, .HyperMD-header.HyperMD-header-1) {
+  text-align: center;
+  color: var(--minecraft-light-gray);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.minecraft :is(h2, .HyperMD-header.HyperMD-header-2) {
+  text-align: center;
+  color: var(--minecraft-green-primary);
+}
+
+.minecraft :is(h3, .HyperMD-header.HyperMD-header-3) {
+  text-align: center;
+  color: var(--minecraft-green-highlight);
+}
+
+.minecraft svg {
+  color: var(--minecraft-green-highlight);
+}
+
+.minecraft hr {
+  color: var(--minecraft-green-highlight);
+}
+
+/* ===== Fix font for Properties (Metadata) ===== */
+
+.minecraft .metadata-property,
+.minecraft .metadata-property-key,
+.minecraft .metadata-property-value,
+
+.minecraft .metadata-input-select,
+.minecraft .multi-select-input {
+  font-family: var(--font-text) !important;
+}
+
+/* ===== Properties panel title & add button ===== */
+
+.minecraft .metadata-properties-title,
+.minecraft .metadata-add-button,
+.minecraft .metadata-add-button .text-button-label {
+  font-family: var(--font-text) !important;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Шрифт в режиме редактирования ===== */
+
+.minecraft.markdown-source-view.mod-cm6 .cm-scroller,
+.minecraft.markdown-source-view.mod-cm6 .cm-content,
+.minecraft.markdown-source-view.mod-cm6 .cm-line {
+  font-family: "Minecraftia", "Minecraft" !important;
+}
+
+.minecraft.markdown-source-view.mod-cm6 .HyperMD-header-1,
+.minecraft.markdown-source-view.mod-cm6 .cm-header-1 {
+  font-family: "Minecraft Title Cyrillic", "Minecrafter" !important;
+}
+
+body .minecraft.minecraft .metadata-container,
+body .minecraft.minecraft .metadata-container *:not(svg):not(svg *) {
+  font-family: "Minecraftia", "Minecraft" !important;
+}
+
+/*------------------------------------------------------------------------------
+              Notebook Background Color Schemes by CyanVoxel v2.2.3
+
+These a few CSS classes that mimic a few of my real-world pages and pen colors.
+Go ahead and try it out! You can change or add new color variables or entire new
+classes and combinations. Inside Obsidian, apply a page class with an optional
+pen color class to see the effects. Add the recolor-images class to recolor
+the images in your notes, too!
+
+Website used to generate Color Filters:
+https://angel-rs.github.io/css-color-filter-generator
+                
+------------------------------------------------------------------------------*/
+
+/* Global Variables */
+:root {
+  /* Base Pen Colors */
+  --pen-white: #edf1fc;
+  --pen-gray: #5f5d58;
+  --pen-black: #26241f;
+  --pen-red: #e14a49;
+  --pen-green: #15b64f;
+  --pen-blue: #3f76ed;
+  --pen-light-blue: #54b6f8;
+  --pen-purple: #9b4ff0;
+
+  --neutral-pen-black: #272727;
+  --neutral-pen-black-trans: #27272722;
+
+  /* Page Colors */
+  --page-white: #ffffff;
+  --page-manila: #f3deaf;
+  --page-blue: #3f76ed;
+
+  --grid-size: 32px;
+}
+
+/* Recolors images on the page with the current accent color. */
+.recolor-images img {
+  filter: var(--image-effect);
+}
+
+/* ---------------------------- Page Backgrounds ---------------------------- */
+/* All Pages */
+.page-manila,
+.page-white,
+.page-blueprint {
+  --metadata-input-background-active: var(--accent-color-trans);
+  --text-normal: var(--accent-color);
+  --text-muted: var(--accent-color);
+  --text-faint: var(--accent-color-trans);
+  --h1-color: var(--accent-color);
+  --h2-color: var(--accent-color);
+  --h3-color: var(--accent-color);
+  --h4-color: var(--accent-color);
+  --h5-color: var(--accent-color);
+  --h6-color: var(--accent-color);
+  --link-color: var(--pen-blue);
+  --link-color-hover: var(--pen-light-blue);
+  --link-unresolved-color: var(--pen-red);
+
+  --hr-color: var(--accent-color);
+  --blockquote-border-color: var(--accent-color);
+  --embed-border-left: 2px solid var(--accent-color);
+  --collapse-icon-color-collapsed: var(--accent-color);
+  --checkbox-color: var(--accent-color);
+  --checkbox-marker-color: var(--page-color);
+  --checkbox-color-hover: var(--accent-color-trans);
+  --checkbox-border-color: var(--accent-color);
+  --checklist-done-color: var(--accent-color);
+  --list-marker-color: var(--accent-color);
+
+  --interactive-accent: var(--accent-color);
+  --metadata-label-text-color: var(--accent-color);
+  --metadata-input-text-color: var(--accent-color);
+  --tag-color: var(--accent-color);
+  --tag-background: var(--accent-color-trans);
+  --pill-cover-hover: color-mix(in srgb, var(--accent-color) 60%, transparent);
+  --background-modifier-border-focus: var(--accent-color);
+  --background-modifier-border: var(--accent-color-trans);
+  --background-modifier-hover: color-mix(
+    in srgb,
+    var(--accent-color) 60%,
+    transparent
+  );
+
+  color: var(--accent-color);
+  background-color: var(--page-color);
+  font-weight: bold;
+}
+
+/* ----------------------- Manila/Tan Page Background ----------------------- */
+/* Defaults to Black Pen */
+.page-manila {
+  --page-color: var(--page-manila);
+  --accent-color: var(--pen-black);
+  --accent-color-trans: color-mix(
+    in srgb,
+    var(--accent-color) 15%,
+    transparent
+  );
+  --image-effect: brightness(0) saturate(100%) invert(14%) sepia(19%)
+    saturate(296%) hue-rotate(5deg) brightness(90%) contrast(96%);
+  color-scheme: light;
+}
+.embed-manila img {
+  background-color: var(--page-manila);
+}
+
+/* --------------------------- White Page Background ------------------------ */
+/* Defaults to Black Pen */
+.page-white {
+  --page-color: var(--page-white);
+  --accent-color: var(--neutral-pen-black);
+  --accent-color-trans: color-mix(
+    in srgb,
+    var(--accent-color) 15%,
+    transparent
+  );
+  --image-effect: brightness(0) saturate(100%) invert(14%) sepia(19%)
+    saturate(296%) hue-rotate(5deg) brightness(90%) contrast(96%);
+  color-scheme: light;
+}
+.embed-white img {
+  background-color: var(--page-white);
+}
+
+/* -------------------------- Blueprint Styled Page ------------------------- */
+/* Defaults to White Pen */
+.page-blueprint {
+  --page-color: var(--page-blue);
+  --accent-color: var(--pen-white);
+  --accent-color-trans: color-mix(
+    in srgb,
+    var(--accent-color) 15%,
+    transparent
+  );
+  --image-effect: brightness(0) saturate(100%) invert(89%) sepia(1%)
+    saturate(2714%) hue-rotate(196deg) brightness(107%) contrast(98%);
+  color-scheme: dark;
+
+  --link-color: color-mix(in srgb, var(--pen-light-blue) 60%, var(--pen-white));
+  --link-color-hover: color-mix(
+    in srgb,
+    var(--pen-light-blue) 20%,
+    var(--pen-white)
+  );
+}
+.embed-blueprint img {
+  background-color: var(--page-blue);
+}
+
+/* Adds a grid layout on page background */
+.page-grid {
+  background-image: linear-gradient(
+      0deg,
+      transparent 0px,
+      var(--accent-color-trans) 1px,
+      var(--accent-color-trans) 2px,
+      transparent 3px
+    ),
+    linear-gradient(
+      90deg,
+      transparent calc(var(--grid-size) - 3px),
+      var(--accent-color-trans) calc(var(--grid-size) - 2px),
+      var(--accent-color-trans) calc(var(--grid-size) - 1px),
+      transparent var(--grid-size)
+    );
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+/* ------------------------------- Pen Colors ------------------------------- */
+/* Image Effects generated with:
+    https://angel-rs.github.io/css-color-filter-generator */
+
+/* SVGs */
+:is(
+    .page-white,
+    .page-manila,
+    .page-blueprint,
+    .pen-white,
+    .pen-blue,
+    .pen-red,
+    .pen-green,
+    .pen-black,
+    .pen-gray,
+    .pen-purple
+  )
+  svg {
+  color: color-mix(in srgb, var(--accent-color) 60%, transparent);
+}
+
+/* Code Blocks */
+:is(.page-white, .page-manila, .page-blueprint) :is(pre, code, .HyperMD-codeblock, .cm-inline-code) {
+  --code-normal: var(--accent-color);
+  --code-background: color-mix(
+    in srgb,
+    var(--page-color) 80%,
+    black
+  ) !important;
+}
+
+
+/* ------------------------------- Pen Colors ------------------------------- */
+
+:is(.pen-white, .pen-blue, .pen-red, .pen-green, .pen-black, .pen-gray, .pen-purple) {
+  --accent-color-trans: color-mix(in srgb, var(--accent-color) 15%, transparent);
+  --hr-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.pen-white {
+  --accent-color: var(--pen-white);
+  --image-effect: brightness(0) saturate(100%) invert(89%) sepia(1%)
+    saturate(2714%) hue-rotate(196deg) brightness(107%) contrast(98%);
+}
+.pen-blue {
+  --accent-color: var(--pen-blue);
+  --image-effect: brightness(0) saturate(100%) invert(36%) sepia(95%)
+    saturate(945%) hue-rotate(199deg) brightness(95%) contrast(95%);
+}
+.pen-red {
+  --accent-color: var(--pen-red);
+  --image-effect: brightness(0) saturate(100%) invert(40%) sepia(41%)
+    saturate(1024%) hue-rotate(316deg) brightness(99%) contrast(94%);
+}
+.pen-green {
+  --accent-color: var(--pen-green);
+  --image-effect: brightness(0) saturate(100%) invert(52%) sepia(60%)
+    saturate(2521%) hue-rotate(105deg) brightness(96%) contrast(84%);
+}
+.pen-black {
+  --accent-color: var(--pen-black);
+  --image-effect: brightness(0) saturate(100%) invert(14%) sepia(19%)
+    saturate(296%) hue-rotate(5deg) brightness(90%) contrast(96%);
+}
+.pen-gray {
+  --accent-color: var(--pen-gray);
+  --image-effect: brightness(0) saturate(100%) invert(35%) sepia(13%)
+    saturate(189%) hue-rotate(5deg) brightness(96%) contrast(86%);
+}
+.pen-purple {
+  --accent-color: var(--pen-purple);
+  --image-effect: brightness(0) saturate(100%) invert(33%) sepia(59%)
+    saturate(2620%) hue-rotate(249deg) brightness(98%) contrast(93%);
+}
+
+/* Чёрный курсор внутри любой заметки с cssclass="page-*" */
+.markdown-source-view[class*="page-"] .cm-content,
+.markdown-source-view[class*="page-"] .cm-editor {
+  caret-color: black !important;
+}
+
+/*------------------------------------------------------------------------------
+                      RuneScape Theme by CyanVoxel v1.0.2
+------------------------------------------------------------------------------*/
+
+:root {
+  --osrs-orange: #ff9b20;
+  --osrs-yellow: #ffee00;
+  --osrs-pen-orange-trans: #ff9b2022;
+  --osrs-pen-orange-accent: #ff9b2066;
+  --osrs-page-brown: #383027;
+}
+
+.osrs {
+  --font-text: "RuneScape-ENA", sans-serif;
+  --font-text-size: 24px;
+  --page-color: var(--osrs-page-brown);
+  --accent-color: var(--osrs-orange);
+  --accent-color-trans: var(--osrs-pen-orange-trans);
+  --line-height-normal: 24px;
+
+  color-scheme: dark;
+  background-color: var(--osrs-page-brown);
+  --text-normal: var(--accent-color);
+  --text-muted: var(--accent-color);
+  --checklist-done-color: var(--accent-color);
+  --metadata-label-text-color: var(--accent-color);
+  --tag-color: var(--accent-color);
+  --link-color: var(--osrs-yellow);
+  --link-color-hover: color-mix(in srgb, var(--osrs-yellow) 50%, white);
+  --link-external-color: var(--osrs-yellow);
+  --link-unresolved-color: #ff0000;
+
+  --metadata-input-text-color: var(--accent-color);
+  --tag-background: var(--accent-color-trans);
+
+  --code-normal: var(--accent-color);
+  --code-background: color-mix(in srgb,var(--page-color) 80%,black) !important;
+  --text-faint: var(--accent-color-trans);
+  --blockquote-border-color: var(--accent-color);
+  --interactive-accent: var(--accent-color);
+  --collapse-icon-color-collapsed: var(--accent-color);
+  --checkbox-color: var(--accent-color);
+  --checkbox-marker-color: var(--page-color);
+  --checkbox-color-hover: var(--accent-color-trans);
+  --checkbox-border-color: var(--accent-color);
+  --list-marker-color: var(--accent-color);
+  --embed-border-left: 2px solid var(--accent-color);
+  --background-modifier-border-focus: var(--accent-color);
+  --background-modifier-border: var(--accent-color-trans);
+  --background-modifier-hover: var(--accent-color-trans);
+  --metadata-input-background-active: var(--accent-color-trans);
+  color: white;
+  --hr-color: var(--accent-color);
+}
+.embed-osrs img {
+  background-color: var(--osrs-page-brown);
+}
+
+.osrs :is(h1, .HyperMD-header.HyperMD-header-1),
+.osrs :is(h2, .HyperMD-header.HyperMD-header-2) {
+  color: var(--osrs-orange);
+  text-align: center;
+}
+
+.osrs svg {
+  color: var(--osrs-orange);
+}
+
+.osrs hr {
+  color: var(--accent-color);
+}
+
+/* ===== Шрифт в режиме редактирования (Live Preview / Source) ===== */
+
+.osrs.markdown-source-view.mod-cm6 .cm-scroller,
+.osrs.markdown-source-view.mod-cm6 .cm-content,
+.osrs.markdown-source-view.mod-cm6 .cm-line {
+  font-family: "RuneScape-ENA", sans-serif !important;
+}
+
+/* ===== Шрифт в свойствах: заголовок, ключи, значения, кнопка ===== */
+/* Повышенная специфичность + имя шрифта напрямую, чтобы перебить
+   правила темы/плагинов. Иконки (svg) не трогаем. */
+
+body .osrs.osrs .metadata-container,
+body .osrs.osrs .metadata-container *:not(svg):not(svg *) {
+  font-family: "RuneScape-ENA", sans-serif !important;
+}
+
+body .osrs.osrs .metadata-properties-title,
+body .osrs.osrs .metadata-add-button,
+body .osrs.osrs .metadata-add-button .text-button-label {
+  letter-spacing: 0.5px;
+}
+
+/* Allow the mobile font snippet to honor the fonts selected by each game class. */
+:is(.minecraft, .osrs) {
+  --mobile-note-font: var(--font-text);
+}

@@ -1,0 +1,163 @@
+/*
+source: https://github.com/HOCA-1/neon-homepage-vault?tab=readme-ov-file
+ === DASHBOAR SETTINGS === */
+
+.dashboard {
+    font-family: inherit;
+    padding-left: 25px !important;
+    padding-right: 25px !important;
+    padding-top: 25px !important;
+}
+.dashboard h2 {
+    border-bottom: none !important;
+    text-decoration: none; /* На всякий случай, если используется text-decoration */
+}
+
+.dashboard .markdown-preview-section {
+    max-width: 100%;
+    margin-top: -50px; /* Moving dashboard blok to top */
+}
+
+/* SECTION MARGINS */
+.dashboard .markdown-preview-section h2,
+.dashboard .markdown-preview-section h3 {
+    margin-top: 0 !important;
+    margin-bottom: 15px !important;
+}
+
+/* LIST MARKS */
+.dashboard div.markdown-preview-section > div > ul > li > .list-bullet {
+    display: none !important;
+}
+
+/* INDENT LINES */
+.dashboard.markdown-rendered.show-indentation-guide li > ul::before,
+.dashboard.markdown-rendered.show-indentation-guide li > ol::before {
+    display: none;
+}
+
+/* LIST PADDING SETTINGS */
+.dashboard .markdown-preview-section > div > ul.has-list-bullet > li {
+    padding-left: 0 !important;
+    padding-top: 0px;
+}
+
+/* === ICON GRID SYSTEM === */
+
+.dashboard div > ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 15px;
+    justify-items: center;
+    justify-content: center;
+    padding: 0px;
+    margin-top: 0px;
+}
+
+.dashboard div > ul > li {
+    width: 100%;
+}
+
+/* FOR DATAVIEW */
+.dashboard ul.dataview {
+    row-gap: 0px !important;
+    list-style-type: disc !important;
+}
+
+/* 
+source: https://github.com/HOCA-1/neon-homepage-vault?tab=readme-ov-file
+
+Optional css that can be added to make dashboards use wide margin 
+if "Readable line length" is enabled in Editor
+ 
+Last updated 2024-11-18
+This solution is provided by TfT Hacker. Learn more at https://tfthacker.com
+*/
+
+
+.dashboard.markdown-preview-view.is-readable-line-width .markdown-preview-section,
+.dashboard.markdown-preview-view.is-readable-line-width .markdown-preview-section>div {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/*
+source: https://github.com/HOCA-1/neon-homepage-vault?tab=readme-ov-file
+ PANEL */
+.markdown-preview-view .dashboard-panel,
+.markdown-source-view .dashboard-panel {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* GLOW */
+.glow-icon-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px;
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+
+/* HOVER */
+.glow-icon-container:hover {
+  transform: scale(1.1);
+}
+
+/* Стили для ссылки внутри контейнера */
+.glow-icon-container a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* SVG ICON */
+.glow-icon {
+  width: 80px;
+  height: 80px;
+  color: white;
+  z-index: 2;
+  filter:
+    drop-shadow(0 0 0 #8A6CF5)
+    drop-shadow(0 0 2px #8A6CF5)
+    drop-shadow(0 0 3px #8A6CF5);
+  transition: filter 0.3s ease-in-out;
+}
+
+.glow-icon-container:hover .glow-icon {
+  filter:
+    drop-shadow(0 0 4px #8A6CF5)
+    drop-shadow(0 0 6px #BA9FFF); 
+}
+
+/* LABEL */
+.glow-label {
+  margin-top: 8px;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  transition: color 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 2.8em;
+  line-height: 1.2em;
+  z-index: 2;
+}
+
+.glow-icon-container:hover .glow-label {
+  color: #BA9FFF;
+}
+
+.dashboard-panel :is(a, .internal-link, .external-link),
+.glow-icon-container a,
+a.glow-icon-container {
+  text-decoration: none !important;
+}

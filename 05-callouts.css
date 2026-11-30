@@ -1,0 +1,326 @@
+/* === TECHNIC === */
+.callout[data-callout^="technic"] {
+    --callout-color: 82, 139, 212;
+    --callout-icon: lucide-monitor-smartphone;
+}
+
+/* === HOME === */
+.callout[data-callout^="home"] {
+    --callout-color: 83, 223, 221;
+    --callout-icon: lucide-home;
+}
+
+/* === CLOTHES === */
+.callout[data-callout^="clothes"] {
+    --callout-color: 223, 151, 63;
+    --callout-icon: lucide-shirt;
+}
+
+/* === DISHES === */
+.callout[data-callout^="dishes"] {
+    --callout-color: 168, 130, 255;
+    --callout-icon: lucide-fork-knife;
+}
+
+.stc-content > .callout[data-callout="focus"] {
+--callout-color: 126, 170, 248;
+--callout-icon: lucide-compass;
+}
+
+
+.callout:is([data-callout^="technic"], [data-callout^="home"], [data-callout^="clothes"], [data-callout^="dishes"]) {
+    background-color: rgba(var(--callout-color), 0.2);
+}
+
+.callout:is([data-callout="flexcontainer"], [data-callout="flexcolumn"], [data-callout="center"]) {
+  margin: 0 auto;
+  background-color: transparent !important;
+
+  & > .callout-title { display: none; }
+
+  & :is(ul, ol) {
+    display: inline-block;
+    text-align: left;
+  }
+}
+
+.callout:is([data-callout="flexcontainer"], [data-callout="flexcolumn"]) {
+  width: 100%;
+}
+
+.callout[data-callout="flexcontainer"] {
+  border: 0;
+
+  ul, ol {
+    padding-left: 0;
+    margin-left: 0;
+  }
+}
+.callout[data-callout="flexcontainer"] > .callout-content {
+  border-top-style: solid !important;
+  border-top-width: 0px !important;
+  padding: 0 1ch;
+  margin: 0px;
+  border: none;
+
+  display: flex;
+  gap: 1ch;
+}
+
+.callout[data-callout="flexcolumn"] {
+  padding: 0;
+
+  ul, ol {
+    padding-left: 0;
+    margin-left: 0;
+  }
+
+  border: rgb(240,240,240) dashed 1px;
+}
+.callout[data-callout="flexcolumn"] > .callout-content {
+  margin: 0px;
+  border: none;
+  padding: 1ch;
+
+  display: grid;
+  grid-auto-flow: row;
+}
+
+.callout[data-callout="center"] {
+  width: fit-content;
+  border: none;
+  border-radius: 0px;
+}
+.callout[data-callout="center"] > .callout-content {
+  border: none !important;
+  text-align: center;
+  padding: 0 0ch 0 .5ch;
+  margin: 0px;
+}
+
+/* Math Callouts 1.3 — Obsidian CSS snippet.
+   Install in .obsidian/snippets/. No plugins or external fonts required.
+   Change the variables below to adjust the entire set. */
+body {
+  --math-callout-border: var(--background-modifier-border);
+  --math-callout-title: var(--text-muted);
+  --math-callout-font: "Latin Modern Roman", "CMU Serif", "STIX Two Text", "Times New Roman", serif;
+  --math-callout-padding: clamp(16px, 3vw, 30px);
+}
+
+.callout:is([data-callout="theorem"], [data-callout="lemma"], [data-callout="definition"], [data-callout="corollary"], [data-callout="proposition"], [data-callout="axiom"], [data-callout="conjecture"], [data-callout="example"], [data-callout="remark"], [data-callout="exercise"], [data-callout="proof"], [data-callout="solution"]) {
+  background: transparent;
+  border: 1px solid var(--math-callout-border);
+  border-radius: 0;
+  box-shadow: none;
+  margin: 1.6em 0;
+  padding: 0;
+  color: var(--text-normal);
+  font-family: var(--math-callout-font);
+  font-style: normal;
+  mix-blend-mode: normal;
+
+  & > .callout-title {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: .55em;
+    padding: 16px var(--math-callout-padding) 8px;
+    background: transparent;
+    color: var(--math-callout-title);
+    font-family: var(--math-callout-font);
+    font-variant: small-caps;
+    font-size: 1.08em;
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: .055em;
+    line-height: 1.5;
+  }
+
+  & > .callout-title > .callout-title-inner {
+    flex: 0 1 auto;
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+    color: inherit;
+  }
+
+  & > .callout-title > .callout-icon { display: none; }
+
+  & > .callout-title > .callout-fold {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+  }
+
+  & > .callout-content {
+    padding: 0 var(--math-callout-padding) 20px;
+    background: transparent;
+    color: var(--text-normal);
+    font-size: 1em;
+    font-style: normal;
+    line-height: 1.75;
+  }
+
+  & > .callout-content > :first-child { margin-top: .65em; }
+
+  & > .callout-content > :last-child { margin-bottom: 0; }
+
+  & > .callout-content .math-block {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: .35em 0;
+  }
+
+  &.is-collapsed > .callout-title { padding-bottom: 16px; }
+}
+
+/* Proofs and solutions: an unboxed, foldable heading, like the reference. */
+.callout:is([data-callout="proof"], [data-callout="solution"]) { border: 0; margin: 1em 0 1.5em;
+
+  & > .callout-title {
+    justify-content: flex-start;
+    color: var(--math-callout-title);
+    padding: 6px 0;
+  }
+
+  & > .callout-title > .callout-title-inner { text-align: left; }
+
+  & > .callout-title > .callout-fold { order: -1; }
+
+  & > .callout-content { padding: 0 0 0 1.2em; }
+
+  &.is-collapsed > .callout-title { padding-bottom: 6px; }
+}
+@media print {
+  .callout:is([data-callout="theorem"],[data-callout="lemma"],[data-callout="definition"],[data-callout="corollary"],[data-callout="proposition"],[data-callout="axiom"],[data-callout="conjecture"],[data-callout="example"],[data-callout="remark"],[data-callout="exercise"],[data-callout="proof"],[data-callout="solution"]) { break-inside: avoid; box-shadow: none; }
+}
+
+/* Title palette: dark by default, adjusted for the light theme. */
+body {
+  --math-color-lemma: #c4a7e7;
+  --math-color-definition: #7dcfff;
+  --math-color-corollary: #9bc78b;
+  --math-color-proposition: #a1b8ef;
+  --math-color-axiom: #e8d858;
+  --math-color-conjecture: #e6a3ca;
+  --math-color-example: #7fcac3;
+  --math-color-remark: #ffb347;
+  --math-color-exercise: #efa082;
+  --math-color-proof: #bc9b86;
+  --math-color-solution: #7fd4ac;
+}
+body.theme-light {
+  --math-color-lemma: #76539c;
+  --math-color-definition: #246b94;
+  --math-color-corollary: #47702e;
+  --math-color-proposition: #42649e;
+  --math-color-axiom: #786500;
+  --math-color-conjecture: #9b4678;
+  --math-color-example: #26756e;
+  --math-color-remark: #a65a00;
+  --math-color-exercise: #a64b2c;
+  --math-color-proof: #795548;
+  --math-color-solution: #24764e;
+}
+.callout[data-callout="theorem"] { --math-callout-title: var(--text-muted); }
+.callout[data-callout="lemma"] { --math-callout-title: var(--math-color-lemma); }
+.callout[data-callout="definition"] { --math-callout-title: var(--math-color-definition); }
+.callout[data-callout="corollary"] { --math-callout-title: var(--math-color-corollary); }
+.callout[data-callout="proposition"] { --math-callout-title: var(--math-color-proposition); }
+.callout[data-callout="axiom"] { --math-callout-title: var(--math-color-axiom); }
+.callout[data-callout="conjecture"] { --math-callout-title: var(--math-color-conjecture); }
+.callout[data-callout="example"] { --math-callout-title: var(--math-color-example); }
+.callout[data-callout="remark"] { --math-callout-title: var(--math-color-remark); }
+.callout[data-callout="exercise"] { --math-callout-title: var(--math-color-exercise); }
+.callout[data-callout="proof"] { --math-callout-title: var(--math-color-proof); }
+.callout[data-callout="solution"] { --math-callout-title: var(--math-color-solution); }
+
+/* [!quote-card] Заголовок
+ * Последняя строка с > > оформляется как источник.
+ * [!quote-card|untitled] скрывает заголовок.
+ */
+
+.callout[data-callout="quote-card"] {
+  --quote-card-font: "PT Serif", Georgia, "Times New Roman", serif;
+  --quote-card-size: 1.22em;
+
+  padding: clamp(1rem, 4vw, 1.6rem) clamp(1.05rem, 5vw, 2rem);
+  border: 0;
+  border-radius: 0.55rem;
+  box-shadow: none;
+  background: var(--background-secondary);
+  background: color-mix(in srgb, var(--background-primary), var(--text-normal) 4%);
+}
+
+.callout[data-callout="quote-card"] > .callout-title {
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  color: var(--text-muted);
+  font-family: var(--font-interface);
+  font-size: 0.78em;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.callout[data-callout="quote-card"] > .callout-title > .callout-title-inner {
+  color: inherit;
+  font-weight: inherit;
+  overflow-wrap: anywhere;
+}
+
+.callout[data-callout="quote-card"] > .callout-title > .callout-icon,
+.callout[data-callout="quote-card"][data-callout-metadata="untitled"] > .callout-title {
+  display: none;
+}
+
+.callout[data-callout="quote-card"] > .callout-content {
+  padding: 0;
+  color: var(--text-normal);
+}
+
+.callout[data-callout="quote-card"] > .callout-content > p {
+  margin: 0;
+  font-family: var(--quote-card-font);
+  font-size: var(--quote-card-size);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.callout[data-callout="quote-card"] > .callout-content > p + p {
+  margin-block-start: 0.6em;
+}
+
+.callout[data-callout="quote-card"] > .callout-content > blockquote:last-child {
+  margin: 0.95rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-interface);
+  font-size: 0.8em;
+  font-style: normal;
+  line-height: 1.5;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.callout[data-callout="quote-card"] > .callout-content > blockquote:last-child > p {
+  margin: 0;
+}
+
+.callout[data-callout="quote-card"] > .callout-content > blockquote:last-child a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor, transparent 45%);
+  text-underline-offset: 0.18em;
+}
+
+.callout[data-callout="quote-card"] > .callout-content > blockquote:last-child a.external-link {
+  padding-inline-end: 0;
+  background-image: none;
+}

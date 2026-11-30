@@ -1,0 +1,616 @@
+/* CyanVoxel's General Tweaks */
+
+.theme-light,
+.theme-dark {
+  --link-decoration: none;
+}
+
+h1 {
+  margin-top: 20px !important;
+  text-align: center;
+}
+
+hr {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.image-borders img {
+  border: solid;
+  border-width: 2px;
+  border-color: rgba(122, 122, 122, 0.2);
+}
+
+.markdown-preview-view img {
+  max-width: 100%;
+}
+
+img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+.callout {
+  border-radius: 12px;
+  border-width: 2px;
+}
+
+.task-list-item-checkbox {
+  border-width: 2px;
+}
+
+#calendar-container .title {
+  font-size: 18px;
+}
+
+.center-images img {
+  display: block !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.no-embed-border {
+  --embed-border-left: 0px solid black !important;
+}
+
+.markdown-preview-view {
+  border-radius: 6px;
+}
+
+/* 
+=============================================================
+Hide Properties in reading mode by default.
+Add "show_properties" to `cssclasses` property to show them.
+============================================================= */
+.workspace-leaf-content[data-mode="preview"]
+.markdown-preview-view
+.metadata-container{
+    display: none;
+}
+
+.workspace-leaf-content[data-mode="preview"]
+.markdown-preview-view.show_properties
+.metadata-container{
+    display: block;
+}
+
+/* 
+=================================================================
+Hide "Add property" button in in reading mode by default.
+Add "show_add_property_btn" to `cssclasses` property to show it.
+================================================================= */
+.workspace-leaf-content[data-mode="preview"]
+.markdown-preview-view
+.metadata-add-button {
+    display: none;
+}
+
+.workspace-leaf-content[data-mode="preview"]
+.markdown-preview-view.show_add_property_btn
+.metadata-add-button {
+    display: inline-flex;
+}
+
+/*------------------------------------------------------------------------------
+               Obsidian Colored Sidebar Items by CyanVoxel v2.0.0               
+
+                   A colored sidebar CSS snippet inspired by
+                   the "Coloured Folders" snippet by Lithou.
+
+This snippet targets folders beginning with numbered prefixes, and applies full
+color formatting based on the root colors listed below. The prefixes are both
+customizable and extensible; feel free to change, add, and remove them based on
+your own titles and vault structure! By default I have a range of 8+1 colors,
+however I've provided some other common colors as a starting point for your own
+customization. Just swap out the color variable names in the prefix groups.
+
+------------------------------------------------------------------------------*/
+
+:root {
+  /* ================================ Colors ================================ */
+  --sidebar-red: #e22c3c;                /* Default Prefix: None */
+  --sidebar-red-orange: #e9404b;         /* Default Prefix: None */
+  --sidebar-orange: #ee6748;             /* Default Prefix: None */
+  --sidebar-amber: #fa9f50;              /* Default Prefix: None */
+  --sidebar-yellow: #ffd85e;             /* Default Prefix: None */
+  --sidebar-lime: #97e768;               /* Default Prefix: None */
+  --sidebar-mint: #52eea3;               /* Default Prefix: 00 */
+  --sidebar-cyan: #51e1e9;               /* Default Prefix: 01 */
+  --sidebar-cool-cyan: #43cfea;          /* Default Prefix: None */
+  --sidebar-light-blue: #54b6f8;         /* Default Prefix: 02 */
+  --sidebar-blue: #437cf3;               /* Default Prefix: 03 */
+  --sidebar-blue-violet: #6f51f4;        /* Default Prefix: None */
+  --sidebar-violet: #9446f8;             /* Default Prefix: 04 */
+  --sidebar-purple: #c952ed;             /* Default Prefix: 05 */
+  --sidebar-magenta: #e54f9b;            /* Default Prefix: 06 */
+  --sidebar-hot-red: #e3365e;            /* Default Prefix: 07 */
+  --sidebar-dark-red: #ad3c1a;		 /* Default Prefix: 08 */
+  --sidebar-cool-gray: #515768;          /* Default Prefix: 99 */
+
+  --sidebar-default-text-color: #d0d0d0;
+  --sidebar-highlight: #fff;
+  --sidebar-shadow: #0b0c2c;
+
+  --nav-item-weight-hover: bold;
+}
+
+/* Light Theme Specific Properties */
+.theme-light {
+  --sidebar-contrast-color: var(--sidebar-shadow);
+  --sidebar-default-text-color: var(--sidebar-shadow);
+  --sidebar-bg-contrast-amount: 70%;
+  --sidebar-fg-contrast-amount: 30%;
+  --sidebar-medium-contrast-amount: 60%;
+  --sidebar-active-contrast-amount: 30%;
+
+  /* Darker Versions of Bright Colors for Light Theme */
+  --sidebar-yellow: color-mix(in srgb, #ffd85e 90%, var(--sidebar-shadow));
+  --sidebar-lime: color-mix(in srgb, #97e768 90%, var(--sidebar-shadow));
+  --sidebar-mint: color-mix(in srgb, #52eea3 85%, var(--sidebar-shadow));
+  --sidebar-cyan: color-mix(in srgb, #51e1e9 85%, var(--sidebar-shadow));
+  --sidebar-cool-cyan: color-mix(in srgb, #43cfea 85%, var(--sidebar-shadow));
+  --sidebar-light-blue: color-mix(in srgb, #54b6f8 90%, var(--sidebar-shadow));
+}
+
+/* Dark Theme Specific Properties */
+.theme-dark {
+  --sidebar-contrast-color: var(--sidebar-highlight);
+  --sidebar-bg-contrast-amount: 15%;
+  --sidebar-fg-contrast-amount: 40%;
+  --sidebar-medium-contrast-amount: 20%;
+  --sidebar-active-contrast-amount: 10%;
+}
+
+/* All Folder Titles */
+.nav-folder-title {
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+/* Narrower Padding on Desktop*/
+@media only screen and (min-width: 768px) {
+  .nav-file-title,
+  .nav-folder-title {
+    padding-top: 3px !important;
+    padding-right: 5px !important;
+    padding-bottom: 2px !important;
+    padding-left: 15px;
+  }
+}
+
+/* Цвета префиксов папок */
+.nav-folder-title[data-path^="00"],
+.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="00"]) {
+  --sidebar-folder-accent: var(--sidebar-mint);
+}
+
+.nav-folder-title[data-path^="01"],
+.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="01"]) {
+  --sidebar-folder-accent: var(--sidebar-cyan);
+}
+
+.nav-folder-title[data-path^="02"],
+.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="02"]) {
+  --sidebar-folder-accent: var(--sidebar-light-blue);
+}
+
+.nav-folder-title[data-path^="03"],
+.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="03"]) {
+  --sidebar-folder-accent: var(--sidebar-blue);
+}
+
+.nav-folder-title[data-path^="04"],
+.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="04"]) {
+  --sidebar-folder-accent: var(--sidebar-violet);
+}
+
+.nav-folder-title[data-path^="05"],
+.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="05"]) {
+  --sidebar-folder-accent: var(--sidebar-purple);
+}
+
+.nav-folder-title[data-path^="06"],
+.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="06"]) {
+  --sidebar-folder-accent: var(--sidebar-magenta);
+}
+
+.nav-folder-title[data-path^="07"],
+.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="07"]) {
+  --sidebar-folder-accent: var(--sidebar-hot-red);
+}
+
+.nav-folder-title[data-path^="08"],
+.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="08"]) {
+  --sidebar-folder-accent: var(--sidebar-dark-red);
+}
+
+.nav-folder-title[data-path^="99"],
+.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="99"]) {
+  --sidebar-folder-accent: var(--sidebar-cool-gray);
+}
+
+.nav-folder-title:is(
+  [data-path^="00"], [data-path^="01"], [data-path^="02"], [data-path^="03"], [data-path^="04"], [data-path^="05"], [data-path^="06"], [data-path^="07"], [data-path^="08"], [data-path^="99"]
+) {
+  color: var(--sidebar-folder-accent);
+  --nav-item-color-hover: color-mix(
+    in srgb,
+    var(--sidebar-folder-accent) var(--sidebar-fg-contrast-amount),
+    var(--sidebar-contrast-color)
+  );
+  --nav-item-background-hover: color-mix(
+    in srgb,
+    var(--sidebar-folder-accent) var(--sidebar-bg-contrast-amount),
+    transparent
+  );
+  --background-modifier-border-focus: color-mix(
+    in srgb,
+    var(--sidebar-folder-accent) 40%,
+    transparent
+  );
+  --nav-collapse-icon-color: color-mix(in srgb, var(--sidebar-folder-accent) 60%, transparent);
+}
+.nav-folder-title:is(
+  [data-path^="00"], [data-path^="01"], [data-path^="02"], [data-path^="03"], [data-path^="04"], [data-path^="05"], [data-path^="06"], [data-path^="07"], [data-path^="08"], [data-path^="99"]
+):hover {
+  --nav-collapse-icon-color: color-mix(
+    in srgb,
+    var(--sidebar-folder-accent) 60%,
+    var(--sidebar-contrast-color)
+  );
+}
+.tree-item-children .nav-folder:has(.nav-folder-title:is(
+  [data-path^="00"], [data-path^="01"], [data-path^="02"], [data-path^="03"], [data-path^="04"], [data-path^="05"], [data-path^="06"], [data-path^="07"], [data-path^="08"], [data-path^="99"])
+) {
+  --nav-indentation-guide-color: color-mix(
+    in srgb,
+    var(--sidebar-folder-accent) var(--sidebar-medium-contrast-amount),
+    transparent
+  );
+}
+.tree-item-children
+  .nav-folder:has(.nav-folder-title:is(
+  [data-path^="00"], [data-path^="01"], [data-path^="02"], [data-path^="03"], [data-path^="04"], [data-path^="05"], [data-path^="06"], [data-path^="07"], [data-path^="08"], [data-path^="99"])
+)
+  .nav-file-title {
+  color: color-mix(
+    in srgb,
+    var(--sidebar-folder-accent) var(--sidebar-medium-contrast-amount),
+    var(--sidebar-default-text-color)
+  );
+  --nav-item-background-hover: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--sidebar-folder-accent) 50%, var(--sidebar-highlight))
+      var(--sidebar-bg-contrast-amount),
+    transparent
+  );
+  --background-modifier-border-focus: color-mix(
+    in srgb,
+    var(--sidebar-folder-accent) 40%,
+    transparent
+  );
+  --nav-item-background-active: color-mix(
+    in srgb,
+    var(--sidebar-folder-accent) var(--sidebar-active-contrast-amount),
+    transparent
+  );
+}
+
+/* ЦЕНТРИРОВАНИЕ КНОПОК (Buttons plugin)*/
+.my-center-btn { /*добавлять в класс к кнопке*/
+  display: block;
+  margin: 0 auto;
+}
+
+/* --- ULTIMATE 7 STAR RATING SYSTEM (FINAL HYBRID) --- 
+https://www.reddit.com/r/ObsidianMD/comments/1s6rfuy/my_progressbar_css_snippet/
+*/
+
+:is(
+  .markdown-preview-view,
+  .markdown-rendered,
+  .markdown-source-view.is-live-preview
+)
+progress.star7 {
+  --total-number-of-stars: 7;
+  height: 20px;
+  width: 140px; 
+  vertical-align: middle;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(
+  .markdown-preview-view,
+  .markdown-rendered,
+  .markdown-source-view.is-live-preview
+)
+progress[value].star7::-webkit-progress-bar {
+  container: starprog7 / inline-size;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+:is(
+  .markdown-preview-view,
+  .markdown-rendered,
+  .markdown-source-view.is-live-preview
+)
+progress[value].star7::-webkit-progress-value {
+  background-color: transparent !important;
+  background-size: calc(100cqw / var(--total-number-of-stars)) 100% !important;
+  background-repeat: repeat-x !important;
+}
+
+/* --- PALETTE: SMOOTH GRADIENT AND ZONES --- */
+
+/* 0 - Initial state: Rich terracotta (for 0.84 etc.) */
+progress.star7[value^="0."]::-webkit-progress-value,
+progress.star7[value^="1"]::-webkit-progress-value {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23c04848' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/%3E%3C/svg%3E") !important;
+}
+
+/* 2 - Negative: Dark brown */
+progress.star7[value^="2"]::-webkit-progress-value {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%238b5a2b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/%3E%3C/svg%3E") !important;
+}
+
+/* 3 - Weak negative: Light brown / Ochre */
+progress.star7[value^="3"]::-webkit-progress-value {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23a67d3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/%3E%3C/svg%3E") !important;
+}
+
+/* 4 - Neutral: Graphite (Cool gray) */
+progress.star7[value^="4"]::-webkit-progress-value {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%235a6268' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/%3E%3C/svg%3E") !important;
+}
+
+/* 5 - Good: Dark sage (Coniferous) */
+progress.star7[value^="5"]::-webkit-progress-value {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236b8e23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/%3E%3C/svg%3E") !important;
+}
+
+/* 6 - Excellent: Light sage */
+progress.star7[value^="6"]::-webkit-progress-value {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239dc183' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/%3E%3C/svg%3E") !important;
+}
+
+/* 7 - Ideal: Bright lime / Mint */
+progress.star7[value^="7"]::-webkit-progress-value,
+progress.star7[value^="8"]::-webkit-progress-value,
+progress.star7[value^="9"]::-webkit-progress-value,
+progress.star7[value="100"]::-webkit-progress-value {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23a9d970' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/%3E%3C/svg%3E") !important;
+}
+
+/* --- EXCEPTIONS BLOCK (FINAL NATIVE LOOK) --- */
+
+/* 1. Configuration for empty state (0 or "?") */
+progress.star7[value="0"]::-webkit-progress-bar,
+progress.star7:not([value*="1"]):not([value*="2"]):not([value*="3"]):not([value*="4"]):not([value*="5"]):not([value*="6"]):not([value*="7"]):not([value*="8"]):not([value*="9"])::-webkit-progress-bar {
+  /* Instead of gray, we use a subtle dark background */
+  background-color: rgba(255, 255, 255, 0.03) !important; 
+  
+  /* Making the border very thin and dim */
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 4px !important;
+  
+  /* Adding a small padding to make it look like a container */
+  padding: 2px !important;
+}
+/* 2. Configuration for active state (when a rating is present) */
+progress.star7[value*="0."]::-webkit-progress-value,
+progress.star7[value*="1"]::-webkit-progress-value,
+progress.star7[value*="2"]::-webkit-progress-value,
+progress.star7[value*="3"]::-webkit-progress-value,
+progress.star7[value*="4"]::-webkit-progress-value,
+progress.star7[value*="5"]::-webkit-progress-value,
+progress.star7[value*="6"]::-webkit-progress-value,
+progress.star7[value*="7"]::-webkit-progress-value,
+progress.star7[value*="8"]::-webkit-progress-value,
+progress.star7[value*="9"]::-webkit-progress-value {
+  /* Resetting fill color to show stars only */
+  background-color: unset !important;
+}
+
+/* Removing the container background when stars are active */
+progress.star7[value*="0."]::-webkit-progress-bar,
+progress.star7[value*="1"]::-webkit-progress-bar,
+progress.star7[value*="2"]::-webkit-progress-bar,
+progress.star7[value*="3"]::-webkit-progress-bar,
+progress.star7[value*="4"]::-webkit-progress-bar,
+progress.star7[value*="5"]::-webkit-progress-bar,
+progress.star7[value*="6"]::-webkit-progress-bar,
+progress.star7[value*="7"]::-webkit-progress-bar,
+progress.star7[value*="8"]::-webkit-progress-bar,
+progress.star7[value*="9"]::-webkit-progress-bar {
+  background-color: transparent !important;
+  border: none !important;
+}
+
+/* Obsidian-Filelink-Styling
+	GitHub: https://github.com/felixqueisler/Obsidian-FileLink-Styling
+	Icons: https://iconic.app
+ */
+
+a.internal-link:is(
+    [href$=".html"], [href$=".css"], [href$=".js"], [href$=".php"], [href$=".py"], [href$=".java"], [href$=".cpp"],
+    [href$=".c"], [href$=".cs"], [href$=".rb"], [href$=".go"], [href$=".lua"], [href$=".swift"], [href$=".ts"],
+    [href$=".json"], [href$=".xml"], [href$=".scss"], [href$=".sass"], [href$=".sh"], [href$=".asm"], [href$=".sql"],
+    [href$=".r"], [href$=".pl"], [href$=".h"], [href$=".hpp"], [href$=".pdf"], [href$=".mp4"], [href$=".avi"],
+    [href$=".mov"], [href$=".wmv"], [href$=".mkv"], [href$=".flv"], [href$=".mpeg"], [href$=".mpg"], [href$=".webm"],
+    [href$=".vob"], [href$=".m4v"], [href$=".3gp"], [href$=".3g2"], [href$=".f4v"], [href$=".mp3"], [href$=".wav"],
+    [href$=".aac"], [href$=".ogg"], [href$=".flac"], [href$=".alac"], [href$=".wma"], [href$=".m4a"], [href$=".ape"],
+    [href$=".mid"], [href$=".midi"], [href$=".mpa"], [href$=".aif"], [href$=".jpg"], [href$=".jpeg"], [href$=".png"],
+    [href$=".gif"], [href$=".bmp"], [href$=".tiff"], [href$=".webp"], [href$=".ico"], [href$=".heic"], [href$=".raw"],
+    [href$=".arw"], [href$=".svgz"], [href$=".nef"], [href$=".orf"], [href$=".pxd"], [href$=".zip"], [href$=".rar"],
+    [href$=".7z"], [href$=".tar"], [href$=".gz"], [href$=".bz2"], [href$=".xz"], [href$=".jar"], [href$=".iso"],
+    [href$=".cab"], [href$=".rar5"], [href$=".dmg"], [href$=".txt"], [href$=".doc"], [href$=".docx"], [href$=".odt"],
+    [href$=".rtf"], [href$=".docm"], [href$=".wps"], [href$=".pages"], [href$=".xls"], [href$=".xlsx"], [href$=".ods"],
+    [href$=".csv"], [href$=".xlsm"], [href$=".xlt"], [href$=".xlm"], [href$=".numbers"], [href$=".ppt"], [href$=".pptx"],
+    [href$=".odp"], [href$=".pps"], [href$=".pptm"], [href$=".key"], [href$=".psd"], [href$=".ai"], [href$=".sketch"],
+    [href$=".eps"], [href$=".indd"], [href$=".xcf"], [href$=".dwg"], [href$=".svg"], [href$=".fig"], [href$=".cdr"],
+    [href$=".stp"], [href$=".3ds"], [href$=".iges"], [href$=".max"], [href$=".afphoto"], [href$=".afdesign"], [href$=".afpub"],
+    [href$=".figma"], [href$=".torrent"], [href$=".gpx"], [href$=".fit"], [href$=".kml"], [href$=".tcx"]
+),
+a.external-link[href^="file:///"] {
+  --iconic-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px 5px 7px;
+  margin-top: var(--size-2-3);
+  margin-right: var(--size-2-3);
+  border-radius: var(--radius-s);
+  transition: background-color 0.1s ease, color 0.1s ease;
+  text-decoration: none;
+  background-color: var(--background-primary-alt);
+
+  &:hover {
+    text-decoration: none;
+    background-color: var(--background-modifier-hover);
+  }
+
+  &.internal-link::before,
+  &.external-link::after {
+    content: "";
+    background-color: currentColor;
+    -webkit-mask-position: center;
+    -webkit-mask-size: var(--iconic-size);
+    -webkit-mask-repeat: no-repeat;
+    display: inline-block;
+    width: var(--iconic-size);
+    height: var(--iconic-size);
+  }
+
+  &.internal-link::before {
+    margin-right: var(--size-4-1);
+  }
+}
+
+a.external-link[href^="file:///"] {
+  color: var(--text-accent);
+  background-image: none;
+  filter: hue-rotate(30deg) saturate(90%);
+  padding-left: 11px;
+  padding-right: 7px;
+
+  &:hover { color: var(--text-accent-hover); }
+  &::before { content: none; }
+
+  &::after {
+    /* Pro Source: https://iconic.app/folder-share/ */
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%23141414' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M4.75 7.75h12.5a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-3.5m-.25-11.5-.931-1.958a2 2 0 0 0-1.756-1.042H6.75a2 2 0 0 0-2 2v3.5m0 9 5.5-5.5m0 0h-3.5m3.5 0v3.5'%3E%3C/path%3E%3C/svg%3E%0A");
+    margin-left: var(--size-4-1);
+  }
+}
+
+a.internal-link:is(
+    [href$=".html"], [href$=".css"], [href$=".js"], [href$=".php"], [href$=".py"], [href$=".java"],
+    [href$=".cpp"], [href$=".c"], [href$=".cs"], [href$=".rb"], [href$=".go"], [href$=".lua"],
+    [href$=".swift"], [href$=".ts"], [href$=".json"], [href$=".xml"], [href$=".scss"], [href$=".sass"],
+    [href$=".sh"], [href$=".asm"], [href$=".sql"], [href$=".r"], [href$=".pl"], [href$=".h"],
+    [href$=".hpp"]
+)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Crect width='14.5' height='14.5' x='4.75' y='4.75' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' rx='2'/%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M8.75 10.75L11.25 13L8.75 15.25'/%3E%3C/svg%3E");
+}
+
+a.internal-link:is(
+    [href$=".pdf"]
+)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M7.75 19.25H16.25C17.3546 19.25 18.25 18.3546 18.25 17.25V9L14 4.75H7.75C6.64543 4.75 5.75 5.64543 5.75 6.75V17.25C5.75 18.3546 6.64543 19.25 7.75 19.25Z'/%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M18 9.25H13.75V5'/%3E%3C/svg%3E");
+}
+
+a.internal-link:is(
+    [href$=".mp4"], [href$=".avi"], [href$=".mov"], [href$=".wmv"], [href$=".mkv"], [href$=".flv"],
+    [href$=".mpeg"], [href$=".mpg"], [href$=".webm"], [href$=".vob"], [href$=".m4v"], [href$=".3gp"],
+    [href$=".3g2"], [href$=".f4v"]
+)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M4.75 6.75C4.75 5.64543 5.64543 4.75 6.75 4.75H17.25C18.3546 4.75 19.25 5.64543 19.25 6.75V17.25C19.25 18.3546 18.3546 19.25 17.25 19.25H6.75C5.64543 19.25 4.75 18.3546 4.75 17.25V6.75Z'/%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M15.25 12L9.75 8.75V15.25L15.25 12Z'/%3E%3C/svg%3E");
+}
+
+a.internal-link:is(
+    [href$=".mp3"], [href$=".wav"], [href$=".aac"], [href$=".ogg"], [href$=".flac"], [href$=".alac"],
+    [href$=".wma"], [href$=".m4a"], [href$=".ape"], [href$=".mid"], [href$=".midi"], [href$=".mpa"],
+    [href$=".aif"]
+)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M19.25 16V12.25C19.25 8.24594 16.0041 5 12 5V5C7.99594 5 4.75 8.24594 4.75 12.25V16'%3E%3C/path%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M4.75 15.45C4.75 13.9588 5.95883 12.75 7.45 12.75V12.75C8.44411 12.75 9.25 13.5559 9.25 14.55V17.45C9.25 18.4441 8.44411 19.25 7.45 19.25V19.25C5.95883 19.25 4.75 18.0412 4.75 16.55V15.45Z'%3E%3C/path%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M14.75 14.55C14.75 13.5559 15.5559 12.75 16.55 12.75V12.75C18.0412 12.75 19.25 13.9588 19.25 15.45V16.55C19.25 18.0412 18.0412 19.25 16.55 19.25V19.25C15.5559 19.25 14.75 18.4441 14.75 17.45V14.55Z'%3E%3C/path%3E%3C/svg%3E%0A");
+}
+
+a.internal-link:is(
+    [href$=".jpg"], [href$=".jpeg"], [href$=".png"], [href$=".gif"], [href$=".bmp"], [href$=".tiff"],
+    [href$=".webp"], [href$=".ico"], [href$=".heic"], [href$=".raw"], [href$=".arw"], [href$=".svgz"],
+    [href$=".nef"], [href$=".orf"], [href$=".pxd"]
+)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M4.75 16L7.49619 12.5067C8.2749 11.5161 9.76453 11.4837 10.5856 12.4395L13 15.25M10.915 12.823C11.9522 11.5037 13.3973 9.63455 13.4914 9.51294C13.4947 9.50859 13.4979 9.50448 13.5013 9.50017C14.2815 8.51598 15.7663 8.48581 16.5856 9.43947L19 12.25M6.75 19.25H17.25C18.3546 19.25 19.25 18.3546 19.25 17.25V6.75C19.25 5.64543 18.3546 4.75 17.25 4.75H6.75C5.64543 4.75 4.75 5.64543 4.75 6.75V17.25C4.75 18.3546 5.64543 19.25 6.75 19.25Z'/%3E%3C/svg%3E");
+}
+
+a.internal-link:is(
+    [href$=".zip"], [href$=".rar"], [href$=".7z"], [href$=".tar"], [href$=".gz"], [href$=".bz2"],
+    [href$=".xz"], [href$=".jar"], [href$=".iso"], [href$=".cab"], [href$=".rar5"], [href$=".dmg"]
+)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M17.25 4.75H6.75C5.64543 4.75 4.75 5.64543 4.75 6.75V17.25C4.75 18.3546 5.64543 19.25 6.75 19.25H17.25C18.3546 19.25 19.25 18.3546 19.25 17.25V6.75C19.25 5.64543 18.3546 4.75 17.25 4.75Z' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 15.25V13.75' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 11.25V10.75' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 8.25V7.75' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 5.25V4.75' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+a.internal-link:is(
+    [href$=".txt"], [href$=".doc"], [href$=".docx"], [href$=".odt"], [href$=".rtf"], [href$=".docm"],
+    [href$=".wps"], [href$=".pages"]
+)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M7.75 19.25H16.25C17.3546 19.25 18.25 18.3546 18.25 17.25V9L14 4.75H7.75C6.64543 4.75 5.75 5.64543 5.75 6.75V17.25C5.75 18.3546 6.64543 19.25 7.75 19.25Z'/%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M18 9.25H13.75V5'/%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M9.75 15.25H14.25'/%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M9.75 12.25H14.25'/%3E%3C/svg%3E");
+}
+
+a.internal-link:is(
+    [href$=".xls"], [href$=".xlsx"], [href$=".ods"], [href$=".csv"], [href$=".xlsm"], [href$=".xlt"],
+    [href$=".xlm"], [href$=".numbers"]
+)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M5.75 19.2502H18.25C18.8023 19.2502 19.25 18.8025 19.25 18.2502V5.75C19.25 5.19772 18.8023 4.75 18.25 4.75H5.75C5.19772 4.75 4.75 5.19772 4.75 5.75V18.2502C4.75 18.8025 5.19772 19.2502 5.75 19.2502Z'/%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M19.25 9.25L5.25 9.25'/%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M19.25 14.75L5.25 14.75'/%3E%3C/svg%3E");
+}
+
+a.internal-link:is(
+    [href$=".ppt"], [href$=".pptx"], [href$=".odp"], [href$=".pps"], [href$=".pptm"], [href$=".key"]
+)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M18.25 7.75H5.75V15.25C5.75 16.3546 6.64543 17.25 7.75 17.25H16.25C17.3546 17.25 18.25 16.3546 18.25 15.25V7.75Z'%3E%3C/path%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M18.25 4.75H5.75C5.19772 4.75 4.75 5.19772 4.75 5.75V6.75C4.75 7.30228 5.19772 7.75 5.75 7.75H18.25C18.8023 7.75 19.25 7.30228 19.25 6.75V5.75C19.25 5.19772 18.8023 4.75 18.25 4.75Z'%3E%3C/path%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M12 17.5V19.25'%3E%3C/path%3E%3C/svg%3E%0A");
+}
+
+a.internal-link:is(
+    [href$=".psd"], [href$=".ai"], [href$=".sketch"], [href$=".eps"], [href$=".indd"], [href$=".xcf"],
+    [href$=".dwg"], [href$=".svg"], [href$=".fig"], [href$=".cdr"], [href$=".stp"], [href$=".3ds"],
+    [href$=".iges"], [href$=".max"], [href$=".afphoto"], [href$=".afdesign"], [href$=".afpub"], [href$=".figma"]
+)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M4.75 6.75C4.75 5.64543 5.64543 4.75 6.75 4.75H17.25C18.3546 4.75 19.25 5.64543 19.25 6.75V17.25C19.25 18.3546 18.3546 19.25 17.25 19.25H6.75C5.64543 19.25 4.75 18.3546 4.75 17.25V6.75Z'/%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M9.75 8.75V19'/%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M5 8.25H19'/%3E%3C/svg%3E");
+}
+
+a.internal-link:is(
+    [href$=".torrent"]
+)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 4.75L8.58047 4.27507C8.43802 4.10097 8.22495 4 8 4V4.75ZM10.25 7.5H11C11 7.32687 10.9401 7.15907 10.8305 7.02507L10.25 7.5ZM17 11.75L17.5805 11.2751C17.438 11.101 17.2249 11 17 11V11.75ZM19.25 14.5H20C20 14.3269 19.9401 14.1591 19.8305 14.0251L19.25 14.5ZM5.5 14.75C5.5 14.3358 5.16421 14 4.75 14C4.33579 14 4 14.3358 4 14.75H5.5ZM11.25 17L11.7517 17.5575C11.9098 17.4152 12 17.2126 12 17C12 16.7874 11.9098 16.5848 11.7517 16.4425L11.25 17ZM9.25172 14.1925C8.94384 13.9154 8.46962 13.9404 8.19253 14.2483C7.91544 14.5562 7.94039 15.0304 8.24828 15.3075L9.25172 14.1925ZM8.24828 18.6925C7.94039 18.9696 7.91544 19.4438 8.19253 19.7517C8.46962 20.0596 8.94384 20.0846 9.25172 19.8075L8.24828 18.6925ZM18.5 9.25C18.5 9.66421 18.8358 10 19.25 10C19.6642 10 20 9.66421 20 9.25H18.5ZM12.75 7L12.2483 6.44253C12.0902 6.58476 12 6.78739 12 7C12 7.21261 12.0902 7.41524 12.2483 7.55747L12.75 7ZM14.7483 9.80747C15.0562 10.0846 15.5304 10.0596 15.8075 9.75172C16.0846 9.44384 16.0596 8.96962 15.7517 8.69253L14.7483 9.80747ZM15.7517 5.30747C16.0596 5.03038 16.0846 4.55616 15.8075 4.24828C15.5304 3.94039 15.0562 3.91544 14.7483 4.19253L15.7517 5.30747ZM9.25 11.5H5.75V13H9.25V11.5ZM5.5 11.25V5.75H4V11.25H5.5ZM5.75 5.5H8V4H5.75V5.5ZM7.41953 5.22493L9.66953 7.97493L10.8305 7.02507L8.58047 4.27507L7.41953 5.22493ZM9.5 7.5V11.25H11V7.5H9.5ZM18.25 18.5H14.75V20H18.25V18.5ZM14.5 18.25V12.75H13V18.25H14.5ZM14.75 12.5H17V11H14.75V12.5ZM16.4195 12.2249L18.6695 14.9749L19.8305 14.0251L17.5805 11.2751L16.4195 12.2249ZM18.5 14.5V18.25H20V14.5H18.5ZM4 14.75V16H5.5V14.75H4ZM5.75 17.75H11.25V16.25H5.75V17.75ZM11.7517 16.4425L9.25172 14.1925L8.24828 15.3075L10.7483 17.5575L11.7517 16.4425ZM10.7483 16.4425L8.24828 18.6925L9.25172 19.8075L11.7517 17.5575L10.7483 16.4425ZM20 9.25V8H18.5V9.25H20ZM18.25 6.25H12.75V7.75H18.25V6.25ZM12.2483 7.55747L14.7483 9.80747L15.7517 8.69253L13.2517 6.44253L12.2483 7.55747ZM13.2517 7.55747L15.7517 5.30747L14.7483 4.19253L12.2483 6.44253L13.2517 7.55747ZM20 8C20 7.0335 19.2165 6.25 18.25 6.25V7.75C18.3881 7.75 18.5 7.86193 18.5 8H20ZM4 16C4 16.9665 4.7835 17.75 5.75 17.75V16.25C5.61193 16.25 5.5 16.1381 5.5 16H4ZM18.25 20C19.2165 20 20 19.2165 20 18.25H18.5C18.5 18.3881 18.3881 18.5 18.25 18.5V20ZM14.5 12.75C14.5 12.6119 14.6119 12.5 14.75 12.5V11C13.7835 11 13 11.7835 13 12.75H14.5ZM14.75 18.5C14.6119 18.5 14.5 18.3881 14.5 18.25H13C13 19.2165 13.7835 20 14.75 20V18.5ZM9.25 13C10.2165 13 11 12.2165 11 11.25H9.5C9.5 11.3881 9.38807 11.5 9.25 11.5V13ZM5.5 5.75C5.5 5.61193 5.61193 5.5 5.75 5.5V4C4.7835 4 4 4.7835 4 5.75H5.5ZM5.75 11.5C5.61193 11.5 5.5 11.3881 5.5 11.25H4C4 12.2165 4.7835 13 5.75 13V11.5Z' fill='currentColor'%3E%3C/path%3E%3C/svg%3E%0A");
+}
+
+a.internal-link:is(
+    [href$=".gpx"], [href$=".fit"], [href$=".kml"], [href$=".tcx"]
+)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M4.75 6.75L9.25 4.75V17.25L4.75 19.25V6.75Z'/%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M14.75 6.75L19.25 4.75V17.25L14.75 19.25V6.75Z'/%3E%3Cpath stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M14.75 6.75L9.25 4.75V17.25L14.75 19.25V6.75Z'/%3E%3C/svg%3E");
+}
+
+/* Убрать подчёркивание ссылок в заметках */
+body {
+  --link-decoration: none;
+  --link-decoration-hover: none;
+  --link-external-decoration: none;
+  --link-external-decoration-hover: none;
+}
+
+.markdown-rendered a:is(.internal-link, .external-link),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline {
+  text-decoration: none !important;
+}
+
+/* Copyright (C) Iconic
+ Iconic Pro Icons
+ https://iconic.app
+ Iconic Pro icons are copyrighted. Redistribution is not permitted. Use in source and binary forms, with or without modification, is allowed if you own an Iconic Pro license. */

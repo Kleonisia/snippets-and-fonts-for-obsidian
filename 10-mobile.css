@@ -1,0 +1,217 @@
+/* ===== JetBrains Mono for Obsidian ===== */
+
+/* Thin (100) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono Thin'),
+       local('JetBrainsMono-Thin'),
+       url('/.obsidian/fonts/JetBrainsMono-Thin.woff2') format('woff2');
+  font-weight: 100;
+  font-style: normal;
+}
+
+/* Thin Italic (100) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono Thin Italic'),
+       local('JetBrainsMono-ThinItalic'),
+       url('/.obsidian/fonts/JetBrainsMono-ThinItalic.woff2') format('woff2'),
+       url('/.obsidian/fonts/JetBrainsMono-Thinltalic.woff2') format('woff2');
+  font-weight: 100;
+  font-style: italic;
+}
+
+/* ExtraLight (200) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono ExtraLight'),
+       local('JetBrainsMono-ExtraLight'),
+       url('/.obsidian/fonts/JetBrainsMono-ExtraLight.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+}
+
+/* ExtraLight Italic (200) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono ExtraLight Italic'),
+       local('JetBrainsMono-ExtraLightItalic'),
+       url('/.obsidian/fonts/JetBrainsMono-ExtraLightItalic.woff2') format('woff2'),
+       url('/.obsidian/fonts/JetBrainsMono-ExtraLightltalic.woff2') format('woff2');
+  font-weight: 200;
+  font-style: italic;
+}
+
+/* Light (300) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono Light'),
+       local('JetBrainsMono-Light'),
+       url('/.obsidian/fonts/JetBrainsMono-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+}
+
+/* Light Italic (300) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono Light Italic'),
+       local('JetBrainsMono-LightItalic'),
+       url('/.obsidian/fonts/JetBrainsMono-LightItalic.woff2') format('woff2'),
+       url('/.obsidian/fonts/JetBrainsMono-Lightltalic.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+}
+
+/* Regular (400) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono Regular'),
+       local('JetBrainsMono-Regular'),
+       url('/.obsidian/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Italic (400) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono Italic'),
+       local('JetBrainsMono-Italic'),
+       url('/.obsidian/fonts/JetBrainsMono-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Medium (500) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono Medium'),
+       local('JetBrainsMono-Medium'),
+       url('/.obsidian/fonts/JetBrainsMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+}
+
+/* Medium Italic (500) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono Medium Italic'),
+       local('JetBrainsMono-MediumItalic'),
+       url('/.obsidian/fonts/JetBrainsMono-MediumItalic.woff2') format('woff2'),
+       url('/.obsidian/fonts/JetBrainsMono-Mediumltalic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* SemiBold (600) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono SemiBold'),
+       local('JetBrainsMono-SemiBold'),
+       url('/.obsidian/fonts/JetBrainsMono-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* SemiBold Italic (600) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono SemiBold Italic'),
+       local('JetBrainsMono-SemiBoldItalic'),
+       url('/.obsidian/fonts/JetBrainsMono-SemiBoldItalic.woff2') format('woff2'),
+       url('/.obsidian/fonts/JetBrainsMono-SemiBoldltalic.woff2') format('woff2');
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* Bold (700) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono Bold'),
+       local('JetBrainsMono-Bold'),
+       url('/.obsidian/fonts/JetBrainsMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Bold Italic (700) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono Bold Italic'),
+       local('JetBrainsMono-BoldItalic'),
+       url('/.obsidian/fonts/JetBrainsMono-BoldItalic.woff2') format('woff2'),
+       url('/.obsidian/fonts/JetBrainsMono-Boldltalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* ExtraBold (800) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono ExtraBold'),
+       local('JetBrainsMono-ExtraBold'),
+       url('/.obsidian/fonts/JetBrainsMono-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+}
+
+/* ExtraBold Italic (800) */
+@font-face {
+  font-family: 'JetBrains Mono Mobile';
+  src: local('JetBrains Mono ExtraBold Italic'),
+       local('JetBrainsMono-ExtraBoldItalic'),
+       url('/.obsidian/fonts/JetBrainsMono-ExtraBoldItalic.woff2') format('woff2'),
+       url('/.obsidian/fonts/JetBrainsMono-ExtraBoldltalic.woff2') format('woff2');
+  font-weight: 800;
+  font-style: italic;
+}
+
+/* Чтобы эти объявления шрифта не подменяли одноимённый шрифт на ПК,
+   они используют отдельное имя JetBrains Mono Mobile. */
+body.is-mobile {
+  --mobile-mono-font: "JetBrains Mono Mobile", "JetBrains Mono", monospace;
+  font-family: var(--mobile-mono-font);
+
+  & .view-header-title {
+    font-family: var(--mobile-mono-font);
+  }
+
+  & :is(
+    .markdown-source-view,
+    .markdown-source-view .cm-editor,
+    .markdown-source-view .cm-scroller,
+    .markdown-preview-view,
+    .markdown-preview-view .markdown-reading-view
+  ) {
+    font-family: var(--mobile-note-font, var(--mobile-mono-font)) !important;
+  }
+}
+
+/*
+ * LearnKit 1.7.1 — фикс для телефона:
+ * панель с кнопками Again / Hard / Good / Easy больше не перекрывает низ карточки.
+ *
+ * В плагине на телефоне панель (footer.learnkit-session-study-dock) висит
+ * position:absolute поверх карточки, а под неё зарезервировано фиксированные 120px.
+ * После показа ответа панель вырастает (кнопки в 2 ряда + интервалы) и
+ * становится выше 120px, поэтому закрывает текст.
+ *
+ * Здесь панель возвращается в обычный поток: карточка — flex-колонка,
+ * текст скроллится в своей области, а панель стоит под ней, какой бы высоты ни была.
+ * Правила действуют только на телефоне (body.is-phone), десктоп не затрагивается.
+ */
+
+body.is-phone.is-mobile .learnkit .lk-review-root[data-lk-review-mode=session] .lk-session-card > footer.learnkit-session-study-dock {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  order: 99;
+  flex-shrink: 0;
+}
+
+body.is-phone.is-mobile .learnkit .lk-review-root[data-lk-review-mode=session] .lk-session-card > section {
+  padding-bottom: 12px;
+}

@@ -1,0 +1,648 @@
+/* Указывай точные имена представлений Bases в data-view-name. */
+/* Common defaults for the views below. Leave per-view overrides after this block. */
+.bases-view:is(
+    [data-view-name="Games"], [data-view-name="Journal"], [data-view-name="Personal Stories"],
+    [data-view-name="Poetry"], [data-view-name="Movies"], [data-view-name="Series"],
+    [data-view-name="Anime"], [data-view-name="Books"], [data-view-name="All Subjects"],
+    [data-view-name="MOCs"], [data-view-name="Hanzi"], [data-view-name="Lucid Dreams"],
+    [data-view-name="Reviews"], [data-view-name="Guides"]
+) {
+    --title-font-size: var(--font-ui-bigger, var(--font-ui-medium));
+    --title-line-height: 1.2;
+    --title-lines: 3;
+    --title-align: left;
+}
+
+/* --- Movies, series, and anime (views: "Movies", "Series", "Anime") --- */
+.bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]) {
+    --title-height: 4.5em; /* Reserved text height; the limit below is 3 lines. */
+}
+
+/* --- Books (view: "Books") --- */
+.bases-view[data-view-name="Books"] {
+    --title-height: 2.4em; /* 2 lines of 1.2em. */
+    --title-lines: 2;
+}
+
+/* --- Games (view: "Games") --- */
+.bases-view[data-view-name="Games"] {
+    --title-height: 2.4em; /* 2 lines of 1.2em. */
+    --title-lines: 2;
+}
+
+/* --- All subjects (view: "All Subjects") --- */
+.bases-view[data-view-name="All Subjects"] {
+    --title-height: 3em;
+}
+
+/* --- Maps of content (view: "MOCs") --- */
+.bases-view[data-view-name="MOCs"] {
+    --title-height: 3em;
+}
+
+/* --- Journal (view: "Journal") --- */
+.bases-view[data-view-name="Journal"] {
+    --title-height: 2.4em;
+}
+
+/* --- Personal stories (view: "Personal Stories") --- */
+.bases-view[data-view-name="Personal Stories"] {
+    --title-height: 3.4em;
+}
+
+/* --- Poetry (view: "Poetry") --- */
+.bases-view[data-view-name="Poetry"] {
+    --title-height: 3.6em; /* 3 lines of 1.2em, for longer poem titles. */
+}
+
+/* --- Hanzi vocabulary (view: "Hanzi") --- */
+.bases-view[data-view-name="Hanzi"] {
+    --title-font-size: var(--font-ui-large, var(--font-ui-medium)); /* This view uses its own font size. */
+    --title-height: 2.4em;
+    --title-align: center; /* Unlike the other views, this one is centered. */
+}
+
+/* --- Lucid dreams (view: "Lucid Dreams") --- */
+.bases-view[data-view-name="Lucid Dreams"] {
+    --title-height: 2.4em;
+}
+
+/* --- Reviews (view: "Reviews") --- */
+.bases-view[data-view-name="Reviews"] {
+    --title-height: 2.0em;
+}
+
+/* --- Guides (view: "Guides") --- */
+.bases-view[data-view-name="Guides"] {
+    --title-height: 4.1em;
+    --title-lines: 2;
+}
+
+/* ========================================================
+   2. SHARED RULES
+======================================================== */
+
+/* 2.1 Container backgrounds and shadows
+   Existing broad scope: these variables apply to Bases inside .view-content,
+   including views not named in the lists below.
+   Decorative cover shadows are defined separately in sections 2.5 and 3. */
+.view-content {
+    --bases-cards-background: transparent;
+    --bases-cards-cover-background: transparent;
+    --bases-cards-shadow: none;
+    --bases-cards-shadow-hover: none;
+}
+
+/* Card layout, title clamping, and property text size */
+.bases-view:is(
+    [data-view-name="Games"], [data-view-name="Journal"], [data-view-name="Personal Stories"],
+    [data-view-name="Poetry"], [data-view-name="Movies"], [data-view-name="Series"],
+    [data-view-name="Anime"], [data-view-name="Books"], [data-view-name="All Subjects"],
+    [data-view-name="MOCs"], [data-view-name="Hanzi"], [data-view-name="Lucid Dreams"],
+    [data-view-name="Reviews"], [data-view-name="Guides"]
+) {
+    .bases-cards-group {
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .bases-cards-item {
+        /* Allows shadows/effects outside the card's clipping area without resizing it. */
+        overflow: visible;
+        gap: 0px;
+        contain: inherit;
+    }
+
+    .bases-cards-property.mod-title {
+        padding-top: 5px;
+    }
+
+    .bases-cards-property.mod-title .bases-cards-line {
+        /* Per-view settings, declared in section 1. */
+        font-size: var(--title-font-size);
+        line-height: var(--title-line-height);
+        height: var(--title-height);
+        text-align: var(--title-align);
+        -webkit-line-clamp: var(--title-lines);
+
+        /* Long-title truncation: keep this set of properties together. */
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+    }
+
+    --property-font-size: var(--font-ui-small);
+
+    .bases-cards-property:not(.mod-title),
+    .bases-cards-property:not(.mod-title) .bases-cards-line {
+        font-size: var(--property-font-size);
+    }
+}
+
+/* 2.3 Property labels
+   Hides the property name, not its value. Hanzi is excluded.
+   When adding a new view, decide whether to include it in this list. */
+:is(.bases-view[data-view-name="Games"],
+    .bases-view[data-view-name="Journal"],
+    .bases-view[data-view-name="Personal Stories"],
+    .bases-view[data-view-name="Poetry"],
+    .bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]),
+    .bases-view[data-view-name="Books"],
+    .bases-view[data-view-name="All Subjects"],
+    .bases-view[data-view-name="MOCs"],
+    .bases-view[data-view-name="Lucid Dreams"],
+    .bases-view[data-view-name="Reviews"],
+    .bases-view[data-view-name="Guides"]) {
+    
+    .bases-cards-label {
+        display: none;
+    }
+}
+
+/* 2.5 Hardcover shadows — 8 views
+   Screen titles, books, games, subjects, journal, and reviews use this rectangular base.
+   Section 3 adds or overrides details for each group.
+   Add a new view here only if it should receive these shadows. */
+:is(.bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]),
+    .bases-view[data-view-name="Books"],
+    .bases-view[data-view-name="All Subjects"],
+    .bases-view[data-view-name="Games"],
+    .bases-view[data-view-name="Journal"],
+    .bases-view[data-view-name="Reviews"]) {
+    
+    .bases-cards-cover {
+        transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+        box-shadow:
+            /* The first two layers finish the cover's edges. */
+            inset 1px 1px 0 1px rgba(255, 255, 255, 0.2),
+            inset 0 0 0 1px rgba(0, 0, 0, 0.1),
+            -4px 2px 4px 0 rgba(0, 0, 0, 0.3),
+            -8px 8px 20px 0 rgba(0, 0, 0, 0.2);
+        /* Preserved legacy rendering; the fix in 3.1.2 overrides some cases. */
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .bases-cards-item:hover .bases-cards-cover {
+        /* On hover, keeps the edge treatment and expands the outer shadow. */
+        box-shadow:
+            inset 1px 1px 0 1px rgba(255, 255, 255, 0.2),
+            inset 0 0 0 1px rgba(0, 0, 0, 0.1),
+            -4px 6px 12px 0 rgba(0, 0, 0, 0.25),
+            -12px 18px 30px 0 rgba(0, 0, 0, 0.25);
+    }
+}
+
+/* ========================================================
+   3. COVER STYLES
+======================================================== */
+
+/* 3.1.1 Rectangular covers — screen titles, games, subjects, journal, and reviews
+   Shared corner rounding and lift. The pearlescent effect in 3.2 replaces
+   this transform when a hover-capable, fine pointer is available;
+   3.2.2 does the same for games and also overrides their corner radius. */
+:is(.bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]),
+    .bases-view[data-view-name="All Subjects"],
+    .bases-view[data-view-name="Games"],
+    .bases-view[data-view-name="Journal"],
+    .bases-view[data-view-name="Reviews"]) {
+    
+    .bases-cards-cover {
+        border-radius: 6px;
+    }
+
+    .bases-cards-item:hover .bases-cards-cover {
+        transform: translateY(-6px);
+    }
+}
+
+/* 3.1.2 Fix for thin strips around cover edges
+   Keeps smooth rendering and fills the frame at fractional dimensions.
+   !important on cover overrides the inline image fit, including Contain.
+   Do not reuse for transparent stamps without testing: cover can crop artwork.
+   Books and the paper-style groups are excluded from this fix. */
+:is(.bases-view[data-view-name="Games"],
+    .bases-view[data-view-name="Journal"],
+    .bases-view[data-view-name="All Subjects"],
+    .bases-view[data-view-name="Reviews"],
+    .bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"])) .bases-cards-cover {
+    image-rendering: auto;
+    background-size: cover !important;
+}
+
+/* 3.2 Movies, series, and anime — pearlescent card
+   Subtle tilt, without scaling up or blocking the cover.
+   Visual inspiration: https://github.com/simeydotme/pokemon-cards-css
+   Custom CSS adaptation: reacts to hover, without pointer tracking.
+
+   ::before = pearlescent texture layer; ::after = light reflection.
+   Adjust intensity using hover opacity, without modifying the original image.
+   These extras require a mouse-like pointer; otherwise the base in 3.1 remains. */
+@media (hover: hover) and (pointer: fine) {
+    .bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]) .bases-cards-cover {
+        isolation: isolate;
+        transform: none;
+        transition: transform 0.38s cubic-bezier(0.2, 0.65, 0.25, 1),
+            box-shadow 0.15s ease-out;
+    }
+
+    .bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]) .bases-cards-item:hover .bases-cards-cover {
+        transform: perspective(1100px) translateY(-3px) rotateX(1.2deg) rotateY(-1.6deg);
+    }
+
+    .bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]) .bases-cards-cover::before,
+    .bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]) .bases-cards-cover::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background-repeat: no-repeat;
+        /* The effect fades near the bottom to preserve text printed in the artwork. */
+        mask-image: linear-gradient(to bottom, #000 0%, #000 65%, transparent 95%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease-out,
+            background-position 0.7s cubic-bezier(0.2, 0.65, 0.25, 1);
+    }
+
+    .bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]) .bases-cards-cover::before {
+        /* Pearlescent texture: layered colored sheen and fine lines. */
+        z-index: 1;
+        background-image:
+            linear-gradient(125deg,
+                rgba(180, 222, 235, 0) 0%,
+                rgba(180, 222, 235, 0.8) 24%,
+                rgba(220, 205, 235, 0.85) 42%,
+                rgba(246, 224, 192, 0.75) 59%,
+                rgba(180, 222, 235, 0) 78%),
+            repeating-linear-gradient(130deg,
+                rgba(255, 255, 255, 0.1) 0px,
+                rgba(255, 255, 255, 0.1) 1px,
+                rgba(0, 0, 0, 0.06) 2px,
+                transparent 4px,
+                transparent 8px);
+        background-size: 220% 180%, 100% 100%;
+        background-position: 100% 35%, 0 0;
+        background-blend-mode: soft-light;
+        mix-blend-mode: soft-light;
+    }
+
+    .bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]) .bases-cards-cover::after {
+        /* Reflection: soft light and a band that sweeps across the cover on hover. */
+        z-index: 2;
+        background-image:
+            radial-gradient(ellipse at 32% 18%,
+                rgba(255, 255, 255, 0.4) 0%,
+                rgba(255, 255, 255, 0.12) 32%,
+                transparent 65%),
+            linear-gradient(120deg,
+                transparent 27%,
+                rgba(255, 255, 255, 0.18) 40%,
+                rgba(255, 255, 255, 0.3) 46%,
+                rgba(255, 255, 255, 0.08) 57%,
+                transparent 70%);
+        background-size: 100% 100%, 200% 100%;
+        background-position: 0 0, 100% 0;
+        mix-blend-mode: screen;
+    }
+
+    .bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]) .bases-cards-item:hover .bases-cards-cover::before {
+        /* Pearlescent layer intensity. */
+        opacity: 0.32;
+        background-position: 45% 35%, 0 0;
+    }
+
+    .bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]) .bases-cards-item:hover .bases-cards-cover::after {
+        /* Reflection intensity, independent of the pearlescent layer. */
+        opacity: 0.3;
+        background-position: 0 0, 45% 0;
+    }
+}
+
+/* 3.2.1 Reduced motion — pearlescent cards
+   Disables tilt and transitions; reflections still appear on hover. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+    .bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]) .bases-cards-cover,
+    .bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]) .bases-cards-item:hover .bases-cards-cover {
+        transform: none;
+        transition: none;
+    }
+
+    .bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]) .bases-cards-cover::before,
+    .bases-view:is([data-view-name="Movies"], [data-view-name="Series"], [data-view-name="Anime"]) .bases-cards-cover::after {
+        transition: none;
+    }
+}
+
+/* 3.2.2 Games — holographic foil card
+   A sibling of the pearlescent card in 3.2, with its own character:
+   rounder corners, a rainbow foil with a pixel-grid texture, a light band
+   that sweeps the opposite way, a mirrored tilt, and a neon glow on hover.
+   The corner radius applies everywhere; the foil, tilt, and glow need a
+   mouse-like pointer. Otherwise the base from 2.5 and 3.1 remains.
+
+   ::before = rainbow foil and pixel grid; ::after = light reflection.
+   Adjust intensity using the hover opacities and the glow colors. */
+.bases-view[data-view-name="Games"] .bases-cards-cover {
+    border-radius: 10px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .bases-view[data-view-name="Games"] .bases-cards-cover {
+        isolation: isolate;
+        transform: none;
+        transition: transform 0.38s cubic-bezier(0.2, 0.65, 0.25, 1),
+            box-shadow 0.25s ease-out;
+    }
+
+    .bases-view[data-view-name="Games"] .bases-cards-item:hover .bases-cards-cover {
+        /* Mirrored relative to 3.2: the card leans the other way. */
+        transform: perspective(1100px) translateY(-4px) rotateX(1.2deg) rotateY(1.8deg);
+        box-shadow:
+            inset 1px 1px 0 1px rgba(255, 255, 255, 0.2),
+            inset 0 0 0 1px rgba(0, 0, 0, 0.1),
+            0 0 0 1px rgba(120, 220, 255, 0.35),
+            0 6px 18px 0 rgba(80, 200, 255, 0.35),
+            0 14px 34px 0 rgba(190, 90, 255, 0.3);
+    }
+
+    .bases-view[data-view-name="Games"] .bases-cards-cover::before,
+    .bases-view[data-view-name="Games"] .bases-cards-cover::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        /* The effect fades near the bottom to preserve text printed in the artwork. */
+        mask-image: linear-gradient(to bottom, #000 0%, #000 65%, transparent 95%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease-out,
+            background-position 0.7s cubic-bezier(0.2, 0.65, 0.25, 1);
+    }
+
+    .bases-view[data-view-name="Games"] .bases-cards-cover::before {
+        /* Rainbow foil over a pixel grid. The grid stays fixed; the foil slides. */
+        z-index: 1;
+        background-image:
+            linear-gradient(55deg,
+                rgba(255, 70, 140, 0) 0%,
+                rgba(255, 70, 140, 0.85) 18%,
+                rgba(255, 200, 60, 0.85) 34%,
+                rgba(70, 230, 150, 0.85) 50%,
+                rgba(60, 170, 255, 0.85) 66%,
+                rgba(170, 90, 255, 0.85) 82%,
+                rgba(170, 90, 255, 0) 100%),
+            repeating-linear-gradient(0deg,
+                rgba(255, 255, 255, 0.14) 0px,
+                rgba(255, 255, 255, 0.14) 1px,
+                transparent 1px,
+                transparent 6px),
+            repeating-linear-gradient(90deg,
+                rgba(255, 255, 255, 0.14) 0px,
+                rgba(255, 255, 255, 0.14) 1px,
+                transparent 1px,
+                transparent 6px);
+        background-repeat: no-repeat, repeat, repeat;
+        background-size: 240% 200%, 100% 100%, 100% 100%;
+        background-position: 0% 60%, 0 0, 0 0;
+        mix-blend-mode: color-dodge;
+    }
+
+    .bases-view[data-view-name="Games"] .bases-cards-cover::after {
+        /* Reflection: a narrow band that sweeps from right to left on hover. */
+        z-index: 2;
+        background-image:
+            radial-gradient(ellipse at 70% 15%,
+                rgba(255, 255, 255, 0.35) 0%,
+                rgba(255, 255, 255, 0.1) 30%,
+                transparent 60%),
+            linear-gradient(60deg,
+                transparent 32%,
+                rgba(255, 255, 255, 0.16) 42%,
+                rgba(255, 255, 255, 0.36) 47%,
+                rgba(255, 255, 255, 0.1) 54%,
+                transparent 64%);
+        background-repeat: no-repeat;
+        background-size: 100% 100%, 200% 100%;
+        background-position: 0 0, 0% 0;
+        mix-blend-mode: screen;
+    }
+
+    .bases-view[data-view-name="Games"] .bases-cards-item:hover .bases-cards-cover::before {
+        /* Foil intensity. */
+        opacity: 0.22;
+        background-position: 60% 40%, 0 0, 0 0;
+    }
+
+    .bases-view[data-view-name="Games"] .bases-cards-item:hover .bases-cards-cover::after {
+        /* Reflection intensity, independent of the foil. */
+        opacity: 0.32;
+        background-position: 0 0, 60% 0;
+    }
+}
+
+/* 3.2.3 Reduced motion — game cards
+   Disables tilt and transitions; the foil and glow still appear on hover. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+    .bases-view[data-view-name="Games"] .bases-cards-cover,
+    .bases-view[data-view-name="Games"] .bases-cards-item:hover .bases-cards-cover {
+        transform: none;
+        transition: none;
+    }
+
+    .bases-view[data-view-name="Games"] .bases-cards-cover::before,
+    .bases-view[data-view-name="Games"] .bases-cards-cover::after {
+        transition: none;
+    }
+}
+
+/* 3.3.1 Tilted paper — poetry, personal stories, maps of content, and guides
+   Contain preserves the complete artwork. drop-shadow follows image transparency;
+   box-shadow is disabled to avoid creating a rectangle around the image.
+   Poetry receives a mouse-specific style below. */
+:is(.bases-view[data-view-name="Poetry"],
+    .bases-view[data-view-name="Personal Stories"],
+    .bases-view[data-view-name="MOCs"],
+    .bases-view[data-view-name="Guides"]) {
+    
+    .bases-cards-cover {
+        transition: transform 0.35s cubic-bezier(0.2, 0.6, 0.3, 1), filter 0.35s ease-out;
+        border-radius: 6px;
+        background-color: transparent !important;
+        background-repeat: no-repeat !important;
+        background-size: contain !important;
+        background-position: center !important;
+        box-shadow: none !important;
+
+        transform: rotate(2.5deg) translateY(2px);
+        filter: drop-shadow(-4px 4px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .bases-cards-item:hover .bases-cards-cover {
+        transform: rotate(0deg) translateY(-4px) scale(1.02);
+        filter: drop-shadow(0px 8px 12px rgba(0, 0, 0, 0.25));
+    }
+}
+
+/* 3.3.2 Poetry — raised paper with relief, only with a mouse-like pointer
+   Light and shadow follow the transparent outline of stamp-shaped artwork.
+   Overrides the rotation/zoom in 3.3.1: only a 5px upward lift remains.
+   No postmark overlay, scaling, or change to the Contain image fit. */
+@media (hover: hover) and (pointer: fine) {
+    .bases-view[data-view-name="Poetry"] .bases-cards-cover {
+        transform: translateY(0);
+        /* Resting state: subtle light, shallow relief, and a supporting shadow. */
+        filter:
+            drop-shadow(-0.3px -0.3px 0.2px rgba(255, 255, 255, 0.12))
+            drop-shadow(0.4px 0.8px 0.5px rgba(0, 0, 0, 0.1))
+            drop-shadow(0 3px 4px rgba(0, 0, 0, 0.24));
+        transition: transform 0.35s cubic-bezier(0.2, 0.6, 0.3, 1),
+            filter 0.28s ease-out;
+    }
+
+    .bases-view[data-view-name="Poetry"] .bases-cards-item:hover .bases-cards-cover {
+        transform: translateY(-5px);
+        /* A light upper edge and a short lower shadow emphasize the paper relief. */
+        filter:
+            drop-shadow(-0.6px -0.6px 0.25px rgba(255, 255, 255, 0.6))
+            drop-shadow(0.7px 1px 0.45px rgba(0, 0, 0, 0.24))
+            drop-shadow(0 2px 2.5px rgba(0, 0, 0, 0.24));
+    }
+}
+
+/* 3.3.3 Reduced motion — poetry
+   Removes the lift and transitions, keeping static relief on hover. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+    .bases-view[data-view-name="Poetry"] .bases-cards-cover,
+    .bases-view[data-view-name="Poetry"] .bases-cards-item:hover .bases-cards-cover {
+        transform: none;
+        transition: none;
+    }
+}
+
+/* 3.4 Hanzi vocabulary
+   Keeps the theme background and radius, with its own lift and shadow.
+   Labels remain visible because this view is not listed in section 2.3. */
+:is(.bases-view[data-view-name="Hanzi"]) {
+    .bases-cards-cover {
+        border-radius: var(--radius-m);
+        background-color: var(--bases-cards-cover-background);
+        transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .bases-cards-item:hover .bases-cards-cover {
+        transform: translateY(-4px);
+        box-shadow:
+            0px 4px 8px 0 rgba(0, 0, 0, 0.1),
+            0px 8px 16px 0 rgba(0, 0, 0, 0.15);
+    }
+}
+
+/* 3.5 Books — classic spine
+   The ::before gradient simulates a left-hand spine without changing the image.
+   Hover only lifts the cover; there is no book-opening effect.
+   Shadows come from section 2.5, and image fit remains controlled by Bases. */
+.bases-view[data-view-name="Books"] {
+    .bases-cards-cover {
+        border-radius: 2px 6px 6px 2px;
+    }
+
+    .bases-cards-cover:before {
+        content: "";
+        background-image: linear-gradient(to right,
+            rgba(0, 0, 0, 0.2),
+            rgba(255, 255, 255, 0.3) 1%,
+            transparent 6%,
+            rgba(0, 0, 0, 0.15) 8%,
+            rgba(255, 255, 255, 0.2) 9%,
+            transparent 20%);
+        width: 100%;
+        position: absolute;
+        height: 100%;
+        border-radius: 2px 0 0 2px;
+    }
+
+    .bases-cards-item:hover .bases-cards-cover {
+        transform: translateY(-6px);
+    }
+}
+
+/* 3.6 Lucid dreams — upright paper
+   Uses Contain and transparency-following shadows, without tilt or zoom.
+   Preserves the existing 6px lift. */
+:is(.bases-view[data-view-name="Lucid Dreams"]) {
+    .bases-cards-cover {
+        transition: transform 0.35s cubic-bezier(0.2, 0.6, 0.3, 1), filter 0.35s ease-out;
+        border-radius: 6px;
+        background-color: transparent !important;
+        background-repeat: no-repeat !important;
+        background-size: contain !important;
+        background-position: center !important;
+        box-shadow: none !important;
+
+        /* No rotation or scaling; the legacy translateZ(0) is preserved. */
+        transform: translateY(0px) translateZ(0);
+        filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.30));
+    }
+
+    .bases-cards-item:hover .bases-cards-cover {
+        /* Lift without scaling the image. */
+        transform: translateY(-6px) translateZ(0);
+        filter: drop-shadow(0px 8px 16px rgba(0, 0, 0, 0.20));
+    }
+}
+
+/* Горизонтальная прокрутка значений свойств в карточках */
+.bases-cards-property:not(.mod-title) .bases-cards-line:not(:has(.bases-wrap-two)) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  white-space: nowrap;
+  text-overflow: clip;
+  scrollbar-width: none;
+}
+
+/*source: chatgpt
+Панель будет скрываться через 250 мс после ухода курсора только у встраиваний с |hover-toolbar, например ![[Library.base|hover-toolbar]]. */
+@media (hover: hover) and (pointer: fine) {
+  .bases-embed[alt~="hover-toolbar"] .bases-header {
+    opacity: 0;
+    transition: opacity 140ms ease 250ms;
+  }
+
+  .bases-embed[alt~="hover-toolbar"] .bases-header:is(:hover, :focus-within) {
+    opacity: 1;
+    transition-delay: 0ms;
+  }
+}
+
+/* Даём строке заголовка вырасти вместе с текстом. */
+.bases-cards-item .bases-cards-property:has(.bases-wrap-two),
+.bases-cards-item .bases-cards-line:has(.bases-wrap-two) {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  white-space: normal;
+}
+
+/* Две строки, с многоточием для более длинных заголовков. */
+.bases-wrap-two {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* Bases учитывает свойство при расчёте высоты карточки. */
+.bases-cards-item .bases-cards-property[data-property="formula.wrap_space"] {
+  display: none;
+}
