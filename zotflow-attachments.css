@@ -1,0 +1,80 @@
+.callout[data-callout="zotflow-attachment"] {
+  --callout-icon: lucide-paperclip;
+  --callout-color: var(--text-accent);
+}
+
+.callout[data-callout="zotflow-attachment"][data-callout-metadata="pdf"] {
+  --callout-icon: lucide-file-text;
+  --callout-color: var(--color-red);
+}
+
+.callout[data-callout="zotflow-attachment"][data-callout-metadata="epub"] {
+  --callout-icon: lucide-book-open;
+  --callout-color: var(--color-green);
+}
+
+.callout[data-callout="zotflow-youtube"] {
+  --callout-icon: lucide-play;
+  --callout-color: var(--color-red);
+}
+
+.callout:is([data-callout="zotflow-attachment"], [data-callout="zotflow-youtube"]) {
+  margin-block: 0.55em;
+  padding: 0.6em 0.75em;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  background: var(--background-secondary);
+}
+
+.callout[data-callout="zotflow-attachment"]:focus-within,
+.callout[data-callout="zotflow-attachment"]:hover {
+  border-color: var(--callout-color);
+}
+
+.callout[data-callout="zotflow-attachment"] > .callout-title {
+  align-items: center;
+}
+
+.callout[data-callout="zotflow-attachment"] .callout-title-inner {
+  flex: 1;
+  min-width: 0;
+}
+
+.callout[data-callout="zotflow-attachment"] .callout-title-inner a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  padding: 0.3em 0;
+  background: none;
+  color: var(--text-normal);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.callout[data-callout="zotflow-attachment"] .callout-title-inner a::after {
+  content: "↗";
+  color: var(--text-muted);
+  font-weight: normal;
+}
+
+.callout[data-callout="zotflow-attachment"] .callout-title-inner a:hover {
+  color: var(--text-accent);
+}
+
+.callout[data-callout="zotflow-attachment"] > .callout-content:empty {
+  display: none;
+}
+
+.callout[data-callout="zotflow-youtube"] iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 8px;
+}
+
+.callout[data-callout="zotflow-youtube"] > .callout-content > :last-child {
+  margin-bottom: 0.25em;
+}
