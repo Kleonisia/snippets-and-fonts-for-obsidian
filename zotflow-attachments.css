@@ -79,6 +79,43 @@
   display: none;
 }
 
+.callout[data-callout="zotflow-attachment"][data-callout-metadata="html"] {
+  --callout-icon: lucide-globe;
+  --callout-color: var(--color-blue, var(--text-accent));
+  background: color-mix(in srgb, var(--callout-color) 7%, var(--background-secondary));
+}
+
+.callout[data-callout="zotflow-attachment"][data-callout-metadata="html"] .callout-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--callout-color) 14%, transparent);
+  color: var(--callout-color);
+}
+
+.callout[data-callout="zotflow-attachment"][data-callout-metadata="html"] .callout-title-inner a {
+  padding-inline-end: 5.25rem;
+}
+
+.callout[data-callout="zotflow-attachment"][data-callout-metadata="html"] .callout-title-inner a::before {
+  content: "HTML";
+  position: absolute;
+  inset-inline-end: 1.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.1rem 0.38rem;
+  border: 1px solid color-mix(in srgb, var(--callout-color) 35%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--callout-color) 12%, transparent);
+  color: var(--text-normal);
+  font-size: 0.65rem;
+  font-weight: 650;
+  letter-spacing: 0.045em;
+  line-height: 1.4;
+}
+
 .callout[data-callout="zotflow-youtube"] iframe {
   display: block;
   width: 100%;
