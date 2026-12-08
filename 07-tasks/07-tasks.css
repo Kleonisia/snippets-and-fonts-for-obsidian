@@ -806,3 +806,27 @@ span.dataview.inline-field:has(
 ) {
     display: none !important;
 }
+
+/* Продолжения выполненных задач без зачёркивания.
+   Свойство заметки: cssclasses: task-keep-continuations */
+
+/* В Live Preview продолжение списка — отдельная строка редактора без маркера. */
+.markdown-source-view.mod-cm6.task-keep-continuations
+  .cm-line.HyperMD-list-line-nobullet:not(.HyperMD-task-line) {
+  text-decoration-line: none !important;
+}
+
+/* В режиме чтения заголовок и продолжение разделены <br> внутри задачи.
+   ::first-line работает с первой видимой строкой, включая переносы по ширине. */
+:is(.markdown-rendered.task-keep-continuations, .task-keep-continuations .markdown-rendered)
+  li.task-list-item.is-checked[data-task="x" i] {
+  &:has(> br, > p:first-of-type > br),
+  & > p:first-of-type:has(> br) {
+    text-decoration-line: none !important;
+  }
+
+  &:has(> br)::first-line,
+  & > p:first-of-type:has(> br)::first-line {
+    text-decoration: var(--checklist-done-decoration, line-through);
+  }
+}
