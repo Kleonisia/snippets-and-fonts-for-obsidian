@@ -180,52 +180,52 @@ customization. Just swap out the color variable names in the prefix groups.
 
 /* Цвета префиксов папок */
 .nav-folder-title[data-path^="00"],
-.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="00"]) {
+.tree-item-children .nav-folder:has(> .nav-folder-title[data-path^="00"]) {
   --sidebar-folder-accent: var(--sidebar-mint);
 }
 
 .nav-folder-title[data-path^="01"],
-.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="01"]) {
+.tree-item-children .nav-folder:has(> .nav-folder-title[data-path^="01"]) {
   --sidebar-folder-accent: var(--sidebar-cyan);
 }
 
 .nav-folder-title[data-path^="02"],
-.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="02"]) {
+.tree-item-children .nav-folder:has(> .nav-folder-title[data-path^="02"]) {
   --sidebar-folder-accent: var(--sidebar-light-blue);
 }
 
 .nav-folder-title[data-path^="03"],
-.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="03"]) {
+.tree-item-children .nav-folder:has(> .nav-folder-title[data-path^="03"]) {
   --sidebar-folder-accent: var(--sidebar-blue);
 }
 
 .nav-folder-title[data-path^="04"],
-.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="04"]) {
+.tree-item-children .nav-folder:has(> .nav-folder-title[data-path^="04"]) {
   --sidebar-folder-accent: var(--sidebar-violet);
 }
 
 .nav-folder-title[data-path^="05"],
-.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="05"]) {
+.tree-item-children .nav-folder:has(> .nav-folder-title[data-path^="05"]) {
   --sidebar-folder-accent: var(--sidebar-purple);
 }
 
 .nav-folder-title[data-path^="06"],
-.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="06"]) {
+.tree-item-children .nav-folder:has(> .nav-folder-title[data-path^="06"]) {
   --sidebar-folder-accent: var(--sidebar-magenta);
 }
 
 .nav-folder-title[data-path^="07"],
-.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="07"]) {
+.tree-item-children .nav-folder:has(> .nav-folder-title[data-path^="07"]) {
   --sidebar-folder-accent: var(--sidebar-hot-red);
 }
 
 .nav-folder-title[data-path^="08"],
-.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="08"]) {
+.tree-item-children .nav-folder:has(> .nav-folder-title[data-path^="08"]) {
   --sidebar-folder-accent: var(--sidebar-dark-red);
 }
 
 .nav-folder-title[data-path^="99"],
-.tree-item-children .nav-folder:has(.nav-folder-title[data-path^="99"]) {
+.tree-item-children .nav-folder:has(> .nav-folder-title[data-path^="99"]) {
   --sidebar-folder-accent: var(--sidebar-cool-gray);
 }
 
@@ -259,7 +259,7 @@ customization. Just swap out the color variable names in the prefix groups.
     var(--sidebar-contrast-color)
   );
 }
-.tree-item-children .nav-folder:has(.nav-folder-title:is(
+.tree-item-children .nav-folder:has(> .nav-folder-title:is(
   [data-path^="00"], [data-path^="01"], [data-path^="02"], [data-path^="03"], [data-path^="04"], [data-path^="05"], [data-path^="06"], [data-path^="07"], [data-path^="08"], [data-path^="99"])
 ) {
   --nav-indentation-guide-color: color-mix(
@@ -269,7 +269,7 @@ customization. Just swap out the color variable names in the prefix groups.
   );
 }
 .tree-item-children
-  .nav-folder:has(.nav-folder-title:is(
+  .nav-folder:has(> .nav-folder-title:is(
   [data-path^="00"], [data-path^="01"], [data-path^="02"], [data-path^="03"], [data-path^="04"], [data-path^="05"], [data-path^="06"], [data-path^="07"], [data-path^="08"], [data-path^="99"])
 )
   .nav-file-title {

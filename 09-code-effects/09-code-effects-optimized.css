@@ -1,0 +1,128 @@
+/* Классы заметки: code-amber, code-glow, read-code-screen, read-code-crt.
+   Оптимизированный вариант: статическая RGB-тень и анимация прозрачности.
+   Используй этот сниппет вместо исходного 09-code-effects.css. */
+.code-amber {
+    --color-monospace: #ffa900;
+}
+
+:where(.code-amber [class="cm-hmd-codeblock"]),
+.markdown-reading-view .code-amber pre code {
+    color: var(--color-monospace);
+}
+
+.markdown-source-view.mod-cm6.code-glow .cm-line.HyperMD-codeblock .cm-hmd-codeblock,
+.markdown-reading-view .code-glow pre code {
+    text-shadow: 0 0 5px;
+    -webkit-font-smoothing: auto;
+}
+
+.markdown-reading-view :is(.read-code-screen, .read-code-crt) pre {
+    position: relative;
+}
+
+/* CRT takes precedence when a note has both screen classes. */
+.markdown-reading-view .read-code-screen:not(.read-code-crt) pre::before,
+.markdown-reading-view .read-code-crt pre code::before,
+.markdown-reading-view .read-code-crt pre code::after {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.markdown-reading-view .read-code-screen:not(.read-code-crt) pre::before {
+    background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+}
+
+.markdown-reading-view .read-code-crt pre code::before {
+    background: linear-gradient(to bottom, transparent 70%, rgba(40, 40, 30, 0.4) 70%);
+    background-size: 100% 4px;
+}
+
+.markdown-reading-view .read-code-crt pre code::after {
+    background: rgba(18, 16, 16, 0.1);
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .markdown-reading-view .read-code-crt pre code {
+        /* Статическое цветовое смещение сохраняет визуальный эффект CRT. */
+        text-shadow: 1.6px 0 1px rgba(0, 30, 255, 0.5),
+                     -1.6px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+    }
+
+    .markdown-reading-view .read-code-crt pre code::after {
+        animation: crtFlicker 0.15s infinite;
+    }
+}
+
+@keyframes crtFlicker {
+    0% {
+        opacity: 0.27861;
+    }
+    5% {
+        opacity: 0.34769;
+    }
+    10% {
+        opacity: 0.23604;
+    }
+    15% {
+        opacity: 0.90626;
+    }
+    20% {
+        opacity: 0.18128;
+    }
+    25% {
+        opacity: 0.83891;
+    }
+    30% {
+        opacity: 0.65583;
+    }
+    35% {
+        opacity: 0.67807;
+    }
+    40% {
+        opacity: 0.26559;
+    }
+    45% {
+        opacity: 0.84693;
+    }
+    50% {
+        opacity: 0.96019;
+    }
+    55% {
+        opacity: 0.08594;
+    }
+    60% {
+        opacity: 0.20313;
+    }
+    65% {
+        opacity: 0.71988;
+    }
+    70% {
+        opacity: 0.53455;
+    }
+    75% {
+        opacity: 0.37288;
+    }
+    80% {
+        opacity: 0.71428;
+    }
+    85% {
+        opacity: 0.70419;
+    }
+    90% {
+        opacity: 0.7003;
+    }
+    95% {
+        opacity: 0.36108;
+    }
+    100% {
+        opacity: 0.24387;
+    }
+}
