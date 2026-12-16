@@ -1,0 +1,514 @@
+/* =====================================================================
+   Tela Extras — AnuPpuccin-style additions for the Tela theme
+   - full-width "fixed" status bar
+   - Style Settings customization of markdown elements
+   Status-bar technique adapted from AnuPpuccin (GPL-3.0, AnubisNekhet)
+   ===================================================================== */
+
+/* @settings
+name: Tela Extras
+id: tela-extras
+settings:
+    -
+        id: tela-extras-status-bar
+        title: Status bar
+        title.ru: Статус-бар
+        description: Full-width status bar like in AnuPpuccin
+        description.ru: Полный статус-бар, как в AnuPpuccin
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: tela-full-status-bar
+        title: Full-width status bar
+        title.ru: Статус-бар во всю ширину
+        description: 'Like AnuPpuccin "Fixed" — status bar stretches along the whole bottom edge of the window'
+        description.ru: Как в AnuPpuccin («Fixed») — статус-бар растянут по всему нижнему краю окна
+        type: class-toggle
+        default: false
+    -
+        id: tela-status-bar-flat
+        title: Hide status bar top border
+        title.ru: Скрыть линию сверху статус-бара
+        type: class-toggle
+        default: false
+
+    -
+        id: tela-extras-md
+        title: Markdown elements
+        title.ru: Markdown-элементы
+        description: Callouts, tables, tags, lists, code, quotes, decorations
+        description.ru: Коллауты, таблицы, теги, списки, код, цитаты, оформление текста
+        type: heading
+        level: 1
+        collapsed: true
+
+    -
+        id: tela-extras-callouts
+        title: Callouts
+        title.ru: Коллауты
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: tela-callout-radius
+        title: Callout corner radius
+        title.ru: Скругление углов коллаута
+        type: variable-number
+        default: 8
+        format: px
+    -
+        id: tela-callout-border-width
+        title: Callout border width
+        title.ru: Толщина рамки коллаута
+        type: variable-number
+        default: 0
+        format: px
+
+    -
+        id: tela-extras-tables
+        title: Tables
+        title.ru: Таблицы
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: tela-table-center
+        title: Center tables
+        title.ru: Центрировать таблицы
+        type: class-toggle
+        default: false
+    -
+        id: tela-table-width
+        title: Table width
+        title.ru: Ширина таблицы
+        type: variable-number
+        default: 100
+        format: "%"
+    -
+        id: tela-table-border-width
+        title: Border width
+        title.ru: Толщина границ
+        type: variable-number
+        default: 1
+        format: px
+    -
+        id: tela-table-th-align
+        title: Header (<th>) text align
+        title.ru: Выравнивание заголовков (<th>)
+        type: variable-select
+        default: center
+        options:
+            - { label: Left, label.ru: По левому краю, value: left }
+            - { label: Center, label.ru: По центру, value: center }
+            - { label: Right, label.ru: По правому краю, value: right }
+    -
+        id: tela-table-td-align
+        title: Cell (<td>) text align
+        title.ru: Выравнивание ячеек (<td>)
+        type: variable-select
+        default: left
+        options:
+            - { label: Left, label.ru: По левому краю, value: left }
+            - { label: Center, label.ru: По центру, value: center }
+            - { label: Right, label.ru: По правому краю, value: right }
+    -
+        id: tela-table-header-bg
+        title: Header background
+        title.ru: Фон заголовков
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: true
+        default-light: '#'
+        default-dark: '#'
+    -
+        id: tela-table-highlight
+        title: Row/column highlight
+        title.ru: Подсветка строк/столбцов
+        type: class-select
+        allowEmpty: false
+        default: tela-table-highlight-none
+        options:
+            - { label: None, label.ru: Нет, value: tela-table-highlight-none }
+            - { label: Alternate rows, label.ru: Чередование строк, value: tela-table-highlight-rows }
+            - { label: Alternate columns, label.ru: Чередование столбцов, value: tela-table-highlight-cols }
+            - { label: Checkered, label.ru: Шахматный порядок, value: tela-table-highlight-checkered }
+    -
+        id: tela-table-highlight-color
+        title: Highlight color
+        title.ru: Цвет подсветки
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: true
+        default-light: '#'
+        default-dark: '#'
+
+    -
+        id: tela-extras-tags
+        title: Tags
+        title.ru: Теги
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: tela-tag-radius
+        title: Tag corner radius
+        title.ru: Скругление углов тегов
+        type: variable-number-slider
+        default: 0.4
+        min: 0
+        max: 2
+        step: 0.1
+        format: em
+    -
+        id: tela-tag-border-width
+        title: Tag border width
+        title.ru: Толщина рамки тегов
+        type: variable-number
+        default: 0
+        format: px
+    -
+        id: tela-tag-bg
+        title: Tag background
+        title.ru: Фон тегов
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: true
+        default-light: '#'
+        default-dark: '#'
+    -
+        id: tela-tag-color
+        title: Tag text color
+        title.ru: Цвет текста тегов
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: true
+        default-light: '#'
+        default-dark: '#'
+
+    -
+        id: tela-extras-lists
+        title: Lists
+        title.ru: Списки
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: tela-list-styling
+        title: Enable list styling
+        title.ru: Включить стилизацию списков
+        type: class-toggle
+        default: false
+    -
+        id: tela-list-indent
+        title: List indent
+        title.ru: Отступ списка
+        type: variable-number
+        default: 1.5
+        format: em
+    -
+        id: tela-list-spacing
+        title: List spacing
+        title.ru: Расстояние между пунктами
+        type: variable-number
+        default: 0.075
+        format: em
+    -
+        id: tela-list-marker-color
+        title: Bullet/number color
+        title.ru: Цвет маркеров и номеров
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: true
+        default-light: '#'
+        default-dark: '#'
+
+    -
+        id: tela-extras-code
+        title: Code
+        title.ru: Код
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: tela-code-colors
+        title: Enable code colors
+        title.ru: Включить цвета кода
+        type: class-toggle
+        default: false
+    -
+        id: tela-code-bg
+        title: Code background
+        title.ru: Фон кода
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: true
+        default-light: '#'
+        default-dark: '#'
+    -
+        id: tela-code-color
+        title: Code text color
+        title.ru: Цвет текста кода
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: true
+        default-light: '#'
+        default-dark: '#'
+    -
+        id: tela-code-radius
+        title: Code corner radius
+        title.ru: Скругление углов
+        type: variable-number
+        default: 4
+        format: px
+
+    -
+        id: tela-extras-quotes
+        title: Quotes
+        title.ru: Цитаты
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: tela-quote-styling
+        title: Enable quote styling
+        title.ru: Включить стилизацию цитат
+        type: class-toggle
+        default: false
+    -
+        id: tela-quote-border
+        title: Quote bar color
+        title.ru: Цвет полосы цитаты
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: true
+        default-light: '#'
+        default-dark: '#'
+    -
+        id: tela-quote-bg
+        title: Quote background
+        title.ru: Фон цитаты
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: true
+        default-light: '#'
+        default-dark: '#'
+
+    -
+        id: tela-extras-decorations
+        title: Text decorations
+        title.ru: Оформление текста
+        description: Bold, italic, highlight colors
+        description.ru: Цвета жирного, курсива и выделения
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: tela-decorations
+        title: Enable decoration colors
+        title.ru: Включить цвета оформления
+        type: class-toggle
+        default: false
+    -
+        id: tela-bold-color
+        title: Bold color
+        title.ru: Цвет жирного текста
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: true
+        default-light: '#'
+        default-dark: '#'
+    -
+        id: tela-italic-color
+        title: Italic color
+        title.ru: Цвет курсива
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: true
+        default-light: '#'
+        default-dark: '#'
+    -
+        id: tela-highlight-color
+        title: Highlight color
+        title.ru: Цвет выделения (==текст==)
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: true
+        default-light: '#'
+        default-dark: '#'
+
+    -
+        id: tela-extras-active-line
+        title: Active line
+        title.ru: Активная строка
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: tela-active-line
+        title: Active line style
+        title.ru: Стиль активной строки
+        type: class-select
+        allowEmpty: false
+        default: tela-active-line-none
+        options:
+            - { label: None, label.ru: Нет, value: tela-active-line-none }
+            - { label: Highlight, label.ru: Подсветка, value: tela-active-line-highlight }
+            - { label: Border, label.ru: Граница слева, value: tela-active-line-border }
+
+    -
+        id: tela-extras-embeds
+        title: Embeds & images
+        title.ru: Вложения и изображения
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: tela-embed-radius
+        title: Embed/image corner radius
+        title.ru: Скругление углов вложений и картинок
+        type: variable-number
+        default: 4
+        format: px
+*/
+
+/* ============================== Status bar ============================== */
+/* Тот же приём, что в AnuPpuccin (.anp-fixed-status-bar):
+   position: relative растягивает статус-бар на всю ширину окна */
+body.tela-full-status-bar:not(.is-mobile) .status-bar {
+  --status-bar-position: relative;
+  --status-bar-radius: 0;
+}
+
+body.tela-status-bar-flat:not(.is-mobile) .status-bar {
+  --status-bar-border-width: 0;
+}
+
+/* ============================== Callouts ============================== */
+body .callout {
+  border-radius: var(--tela-callout-radius, var(--radius-m));
+  border-width: var(--tela-callout-border-width, 0);
+}
+
+/* ============================== Tables ============================== */
+body .markdown-rendered table,
+body .cm-table-widget table {
+  width: var(--tela-table-width, auto);
+}
+
+body.tela-table-center .markdown-rendered table,
+body.tela-table-center .cm-table-widget table {
+  margin-inline: auto;
+}
+
+body .markdown-rendered table th,
+body .markdown-rendered table td,
+body .cm-table-widget th,
+body .cm-table-widget td {
+  border-width: var(--tela-table-border-width, 1px);
+}
+
+body .markdown-rendered table th,
+body .cm-table-widget th {
+  text-align: var(--tela-table-th-align, center);
+  background-color: var(--tela-table-header-bg, var(--background-primary));
+}
+
+body .markdown-rendered table td,
+body .cm-table-widget td {
+  text-align: var(--tela-table-td-align, left);
+}
+
+body.tela-table-highlight-rows .markdown-rendered tbody tr:nth-child(even) td,
+body.tela-table-highlight-rows .cm-table-widget tbody tr:nth-child(even) td,
+body.tela-table-highlight-cols .markdown-rendered tbody td:nth-child(even),
+body.tela-table-highlight-cols .cm-table-widget tbody td:nth-child(even),
+body.tela-table-highlight-checkered .markdown-rendered tbody tr:nth-child(even) td:nth-child(even),
+body.tela-table-highlight-checkered .markdown-rendered tbody tr:nth-child(odd) td:nth-child(odd),
+body.tela-table-highlight-checkered .cm-table-widget tbody tr:nth-child(even) td:nth-child(even),
+body.tela-table-highlight-checkered .cm-table-widget tbody tr:nth-child(odd) td:nth-child(odd) {
+  background-color: var(--tela-table-highlight-color, var(--background-secondary));
+}
+
+/* ============================== Tags ============================== */
+body a.tag,
+body .tag {
+  border-radius: var(--tela-tag-radius, var(--radius-s));
+  border-width: var(--tela-tag-border-width, 0);
+  background-color: var(--tela-tag-bg, var(--tag-background));
+  color: var(--tela-tag-color, var(--tag-color));
+}
+
+/* ============================== Lists ============================== */
+body.tela-list-styling {
+  --list-indent: var(--tela-list-indent, 1.5em);
+}
+
+body.tela-list-styling .markdown-rendered li,
+body.tela-list-styling .cm-content li {
+  margin-block: var(--tela-list-spacing, 0.075em);
+}
+
+body.tela-list-styling {
+  --list-marker-color: var(--tela-list-marker-color, var(--text-faint));
+}
+
+/* ============================== Code ============================== */
+body.tela-code-colors .markdown-rendered code,
+body.tela-code-colors .cm-inline-code,
+body.tela-code-colors pre {
+  background-color: var(--tela-code-bg, var(--code-background));
+  color: var(--tela-code-color, var(--code-normal));
+}
+
+body.tela-code-colors code,
+body.tela-code-colors pre {
+  border-radius: var(--tela-code-radius, var(--radius-s));
+}
+
+/* ============================== Quotes ============================== */
+body.tela-quote-styling .markdown-rendered blockquote,
+body.tela-quote-styling .cm-content blockquote {
+  border-color: var(--tela-quote-border, var(--background-modifier-border));
+  background-color: var(--tela-quote-bg, transparent);
+}
+
+/* ============================== Decorations ============================== */
+body.tela-decorations {
+  --bold-color: var(--tela-bold-color, var(--text-accent));
+  --italic-color: var(--tela-italic-color, var(--text-accent));
+}
+
+body.tela-decorations .markdown-rendered mark,
+body.tela-decorations .cm-content mark {
+  background-color: var(--tela-highlight-color, var(--text-highlight-bg));
+}
+
+/* ============================== Active line ============================== */
+body.tela-active-line-highlight .cm-active {
+  background-color: color-mix(in srgb, var(--background-secondary) 60%, transparent);
+}
+
+body.tela-active-line-border .cm-active {
+  box-shadow: inset 3px 0 0 var(--background-modifier-border);
+  border-radius: 2px;
+}
+
+/* ============================== Embeds & images ============================== */
+body .markdown-embed,
+body .internal-embed img,
+body .markdown-rendered img {
+  border-radius: var(--tela-embed-radius, var(--radius-s));
+}
