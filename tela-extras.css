@@ -2,7 +2,9 @@
    Tela Extras — AnuPpuccin-style additions for the Tela theme
    - full-width "fixed" status bar
    - Style Settings customization of markdown elements
-   Status-bar technique adapted from AnuPpuccin (GPL-3.0, AnubisNekhet)
+   - Elegant palette: 10 named colors + Accent/Muted/Default/Custom
+   - Individual color + style for H1–H6
+   - LaTeX color presets
    ===================================================================== */
 
 /* @settings
@@ -13,8 +15,6 @@ settings:
         id: tela-extras-status-bar
         title: Status bar
         title.ru: Статус-бар
-        description: Full-width status bar like in AnuPpuccin
-        description.ru: Полный статус-бар, как в AnuPpuccin
         type: heading
         level: 1
         collapsed: true
@@ -22,8 +22,6 @@ settings:
         id: tela-full-status-bar
         title: Full-width status bar
         title.ru: Статус-бар во всю ширину
-        description: 'Like AnuPpuccin "Fixed" — status bar stretches along the whole bottom edge of the window'
-        description.ru: Как в AnuPpuccin («Fixed») — статус-бар растянут по всему нижнему краю окна
         type: class-toggle
         default: false
     -
@@ -37,8 +35,6 @@ settings:
         id: tela-extras-md
         title: Markdown elements
         title.ru: Markdown-элементы
-        description: Callouts, tables, tags, lists, code, quotes, decorations
-        description.ru: Коллауты, таблицы, теги, списки, код, цитаты, оформление текста
         type: heading
         level: 1
         collapsed: true
@@ -133,7 +129,7 @@ settings:
             - { label: Alternate columns, label.ru: Чередование столбцов, value: tela-table-highlight-cols }
             - { label: Checkered, label.ru: Шахматный порядок, value: tela-table-highlight-checkered }
     -
-        id: tela-table-highlight-color
+        id: tela-table-hl-preset
         title: Highlight color
         title.ru: Цвет подсветки
         type: class-select
@@ -141,13 +137,21 @@ settings:
         default: tela-table-hl-default
         options:
             - { label: Theme default, label.ru: Как в теме, value: tela-table-hl-default }
-            - { label: Soft accent, label.ru: Мягкий акцент, value: tela-table-hl-accent }
+            - { label: Accent, label.ru: Акцент, value: tela-table-hl-accent }
             - { label: Muted, label.ru: Приглушённый, value: tela-table-hl-muted }
-            - { label: Warm sand, label.ru: Тёплый песок, value: tela-table-hl-warm }
-            - { label: Cool mist, label.ru: Холодная дымка, value: tela-table-hl-cool }
+            - { label: Sage, label.ru: Шалфей, value: tela-table-hl-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-table-hl-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-table-hl-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-table-hl-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-table-hl-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-table-hl-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-table-hl-slate }
+            - { label: Mint, label.ru: Мята, value: tela-table-hl-mint }
+            - { label: Plum, label.ru: Слива, value: tela-table-hl-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-table-hl-teal }
             - { label: Custom…, label.ru: Свой цвет…, value: tela-table-hl-custom }
     -
-        id: tela-table-highlight-color-custom
+        id: tela-table-hl-custom
         title: Highlight color (custom)
         title.ru: Цвет подсветки (свой)
         description: Used only when "Custom…" is selected above
@@ -192,12 +196,18 @@ settings:
         default: tela-tag-bg-default
         options:
             - { label: Theme default, label.ru: Как в теме, value: tela-tag-bg-default }
-            - { label: Soft accent, label.ru: Мягкий акцент, value: tela-tag-bg-accent }
+            - { label: Accent, label.ru: Акцент, value: tela-tag-bg-accent }
             - { label: Muted, label.ru: Приглушённый, value: tela-tag-bg-muted }
-            - { label: Warm sand, label.ru: Тёплый песок, value: tela-tag-bg-warm }
-            - { label: Cool mist, label.ru: Холодная дымка, value: tela-tag-bg-cool }
-            - { label: Rose, label.ru: Пыльная роза, value: tela-tag-bg-rose }
             - { label: Sage, label.ru: Шалфей, value: tela-tag-bg-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-tag-bg-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-tag-bg-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-tag-bg-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-tag-bg-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-tag-bg-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-tag-bg-slate }
+            - { label: Mint, label.ru: Мята, value: tela-tag-bg-mint }
+            - { label: Plum, label.ru: Слива, value: tela-tag-bg-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-tag-bg-teal }
             - { label: Custom…, label.ru: Свой цвет…, value: tela-tag-bg-custom }
     -
         id: tela-tag-bg-custom
@@ -212,7 +222,7 @@ settings:
         default-light: '#e8eef7'
         default-dark: '#2a3340'
     -
-        id: tela-tag-color-preset
+        id: tela-tag-fg-preset
         title: Tag text color
         title.ru: Цвет текста тегов
         type: class-select
@@ -222,11 +232,19 @@ settings:
             - { label: Theme default, label.ru: Как в теме, value: tela-tag-fg-default }
             - { label: Accent, label.ru: Акцент, value: tela-tag-fg-accent }
             - { label: Muted, label.ru: Приглушённый, value: tela-tag-fg-muted }
-            - { label: Warm, label.ru: Тёплый, value: tela-tag-fg-warm }
-            - { label: Cool, label.ru: Холодный, value: tela-tag-fg-cool }
+            - { label: Sage, label.ru: Шалфей, value: tela-tag-fg-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-tag-fg-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-tag-fg-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-tag-fg-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-tag-fg-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-tag-fg-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-tag-fg-slate }
+            - { label: Mint, label.ru: Мята, value: tela-tag-fg-mint }
+            - { label: Plum, label.ru: Слива, value: tela-tag-fg-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-tag-fg-teal }
             - { label: Custom…, label.ru: Свой цвет…, value: tela-tag-fg-custom }
     -
-        id: tela-tag-color-custom
+        id: tela-tag-fg-custom
         title: Tag text color (custom)
         title.ru: Цвет текста тегов (свой)
         description: Used only when "Custom…" is selected above
@@ -276,8 +294,16 @@ settings:
             - { label: Theme default, label.ru: Как в теме, value: tela-list-marker-default }
             - { label: Accent, label.ru: Акцент, value: tela-list-marker-accent }
             - { label: Muted, label.ru: Приглушённый, value: tela-list-marker-muted }
-            - { label: Warm, label.ru: Тёплый, value: tela-list-marker-warm }
-            - { label: Cool, label.ru: Холодный, value: tela-list-marker-cool }
+            - { label: Sage, label.ru: Шалфей, value: tela-list-marker-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-list-marker-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-list-marker-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-list-marker-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-list-marker-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-list-marker-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-list-marker-slate }
+            - { label: Mint, label.ru: Мята, value: tela-list-marker-mint }
+            - { label: Plum, label.ru: Слива, value: tela-list-marker-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-list-marker-teal }
             - { label: Custom…, label.ru: Свой цвет…, value: tela-list-marker-custom }
     -
         id: tela-list-marker-custom
@@ -314,10 +340,18 @@ settings:
         default: tela-code-bg-default
         options:
             - { label: Theme default, label.ru: Как в теме, value: tela-code-bg-default }
-            - { label: Soft accent, label.ru: Мягкий акцент, value: tela-code-bg-accent }
+            - { label: Accent, label.ru: Акцент, value: tela-code-bg-accent }
             - { label: Muted, label.ru: Приглушённый, value: tela-code-bg-muted }
-            - { label: Warm sand, label.ru: Тёплый песок, value: tela-code-bg-warm }
-            - { label: Cool mist, label.ru: Холодная дымка, value: tela-code-bg-cool }
+            - { label: Sage, label.ru: Шалфей, value: tela-code-bg-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-code-bg-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-code-bg-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-code-bg-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-code-bg-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-code-bg-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-code-bg-slate }
+            - { label: Mint, label.ru: Мята, value: tela-code-bg-mint }
+            - { label: Plum, label.ru: Слива, value: tela-code-bg-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-code-bg-teal }
             - { label: Custom…, label.ru: Свой цвет…, value: tela-code-bg-custom }
     -
         id: tela-code-bg-custom
@@ -332,7 +366,7 @@ settings:
         default-light: '#f4f6f8'
         default-dark: '#1f2630'
     -
-        id: tela-code-color-preset
+        id: tela-code-fg-preset
         title: Code text color
         title.ru: Цвет текста кода
         type: class-select
@@ -342,11 +376,19 @@ settings:
             - { label: Theme default, label.ru: Как в теме, value: tela-code-fg-default }
             - { label: Accent, label.ru: Акцент, value: tela-code-fg-accent }
             - { label: Muted, label.ru: Приглушённый, value: tela-code-fg-muted }
-            - { label: Warm, label.ru: Тёплый, value: tela-code-fg-warm }
-            - { label: Cool, label.ru: Холодный, value: tela-code-fg-cool }
+            - { label: Sage, label.ru: Шалфей, value: tela-code-fg-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-code-fg-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-code-fg-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-code-fg-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-code-fg-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-code-fg-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-code-fg-slate }
+            - { label: Mint, label.ru: Мята, value: tela-code-fg-mint }
+            - { label: Plum, label.ru: Слива, value: tela-code-fg-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-code-fg-teal }
             - { label: Custom…, label.ru: Свой цвет…, value: tela-code-fg-custom }
     -
-        id: tela-code-color-custom
+        id: tela-code-fg-custom
         title: Code text color (custom)
         title.ru: Цвет текста кода (свой)
         description: Used only when "Custom…" is selected above
@@ -389,8 +431,16 @@ settings:
             - { label: Theme default, label.ru: Как в теме, value: tela-quote-border-default }
             - { label: Accent, label.ru: Акцент, value: tela-quote-border-accent }
             - { label: Muted, label.ru: Приглушённый, value: tela-quote-border-muted }
-            - { label: Warm, label.ru: Тёплый, value: tela-quote-border-warm }
-            - { label: Cool, label.ru: Холодный, value: tela-quote-border-cool }
+            - { label: Sage, label.ru: Шалфей, value: tela-quote-border-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-quote-border-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-quote-border-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-quote-border-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-quote-border-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-quote-border-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-quote-border-slate }
+            - { label: Mint, label.ru: Мята, value: tela-quote-border-mint }
+            - { label: Plum, label.ru: Слива, value: tela-quote-border-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-quote-border-teal }
             - { label: Custom…, label.ru: Свой цвет…, value: tela-quote-border-custom }
     -
         id: tela-quote-border-custom
@@ -413,10 +463,18 @@ settings:
         default: tela-quote-bg-default
         options:
             - { label: Transparent, label.ru: Прозрачный, value: tela-quote-bg-default }
-            - { label: Soft accent, label.ru: Мягкий акцент, value: tela-quote-bg-accent }
+            - { label: Accent, label.ru: Акцент, value: tela-quote-bg-accent }
             - { label: Muted, label.ru: Приглушённый, value: tela-quote-bg-muted }
-            - { label: Warm sand, label.ru: Тёплый песок, value: tela-quote-bg-warm }
-            - { label: Cool mist, label.ru: Холодная дымка, value: tela-quote-bg-cool }
+            - { label: Sage, label.ru: Шалфей, value: tela-quote-bg-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-quote-bg-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-quote-bg-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-quote-bg-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-quote-bg-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-quote-bg-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-quote-bg-slate }
+            - { label: Mint, label.ru: Мята, value: tela-quote-bg-mint }
+            - { label: Plum, label.ru: Слива, value: tela-quote-bg-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-quote-bg-teal }
             - { label: Custom…, label.ru: Свой цвет…, value: tela-quote-bg-custom }
     -
         id: tela-quote-bg-custom
@@ -432,11 +490,341 @@ settings:
         default-dark: '#232b36'
 
     -
+        id: tela-extras-headings
+        title: Headings
+        title.ru: Заголовки
+        type: heading
+        level: 2
+        collapsed: true
+
+    -
+        id: tela-extras-h1
+        title: H1
+        title.ru: H1
+        type: heading
+        level: 3
+        collapsed: true
+    -
+        id: tela-h1-color-preset
+        title: H1 color
+        title.ru: Цвет H1
+        type: class-select
+        allowEmpty: false
+        default: tela-h1-color-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-h1-color-default }
+            - { label: Accent, label.ru: Акцент, value: tela-h1-color-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-h1-color-muted }
+            - { label: Sage, label.ru: Шалфей, value: tela-h1-color-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-h1-color-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-h1-color-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-h1-color-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-h1-color-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-h1-color-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-h1-color-slate }
+            - { label: Mint, label.ru: Мята, value: tela-h1-color-mint }
+            - { label: Plum, label.ru: Слива, value: tela-h1-color-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-h1-color-teal }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-h1-color-custom }
+    -
+        id: tela-h1-color-custom
+        title: H1 color (custom)
+        title.ru: Цвет H1 (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: false
+        default-light: '#3b4a5c'
+        default-dark: '#d4dde8'
+    -
+        id: tela-h1-style
+        title: H1 style
+        title.ru: Стиль H1
+        type: class-select
+        allowEmpty: false
+        default: tela-h1-style-none
+        options:
+            - { label: None, label.ru: Нет, value: tela-h1-style-none }
+            - { label: Underline, label.ru: Подчёркивание, value: tela-h1-style-underline }
+            - { label: Left bar, label.ru: Полоса слева, value: tela-h1-style-bar }
+            - { label: Subtle bar, label.ru: Тонкая полоса, value: tela-h1-style-subtle }
+
+    -
+        id: tela-extras-h2
+        title: H2
+        title.ru: H2
+        type: heading
+        level: 3
+        collapsed: true
+    -
+        id: tela-h2-color-preset
+        title: H2 color
+        title.ru: Цвет H2
+        type: class-select
+        allowEmpty: false
+        default: tela-h2-color-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-h2-color-default }
+            - { label: Accent, label.ru: Акцент, value: tela-h2-color-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-h2-color-muted }
+            - { label: Sage, label.ru: Шалфей, value: tela-h2-color-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-h2-color-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-h2-color-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-h2-color-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-h2-color-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-h2-color-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-h2-color-slate }
+            - { label: Mint, label.ru: Мята, value: tela-h2-color-mint }
+            - { label: Plum, label.ru: Слива, value: tela-h2-color-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-h2-color-teal }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-h2-color-custom }
+    -
+        id: tela-h2-color-custom
+        title: H2 color (custom)
+        title.ru: Цвет H2 (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: false
+        default-light: '#3b4a5c'
+        default-dark: '#d4dde8'
+    -
+        id: tela-h2-style
+        title: H2 style
+        title.ru: Стиль H2
+        type: class-select
+        allowEmpty: false
+        default: tela-h2-style-none
+        options:
+            - { label: None, label.ru: Нет, value: tela-h2-style-none }
+            - { label: Underline, label.ru: Подчёркивание, value: tela-h2-style-underline }
+            - { label: Left bar, label.ru: Полоса слева, value: tela-h2-style-bar }
+            - { label: Subtle bar, label.ru: Тонкая полоса, value: tela-h2-style-subtle }
+
+    -
+        id: tela-extras-h3
+        title: H3
+        title.ru: H3
+        type: heading
+        level: 3
+        collapsed: true
+    -
+        id: tela-h3-color-preset
+        title: H3 color
+        title.ru: Цвет H3
+        type: class-select
+        allowEmpty: false
+        default: tela-h3-color-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-h3-color-default }
+            - { label: Accent, label.ru: Акцент, value: tela-h3-color-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-h3-color-muted }
+            - { label: Sage, label.ru: Шалфей, value: tela-h3-color-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-h3-color-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-h3-color-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-h3-color-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-h3-color-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-h3-color-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-h3-color-slate }
+            - { label: Mint, label.ru: Мята, value: tela-h3-color-mint }
+            - { label: Plum, label.ru: Слива, value: tela-h3-color-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-h3-color-teal }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-h3-color-custom }
+    -
+        id: tela-h3-color-custom
+        title: H3 color (custom)
+        title.ru: Цвет H3 (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: false
+        default-light: '#3b4a5c'
+        default-dark: '#d4dde8'
+    -
+        id: tela-h3-style
+        title: H3 style
+        title.ru: Стиль H3
+        type: class-select
+        allowEmpty: false
+        default: tela-h3-style-none
+        options:
+            - { label: None, label.ru: Нет, value: tela-h3-style-none }
+            - { label: Underline, label.ru: Подчёркивание, value: tela-h3-style-underline }
+            - { label: Left bar, label.ru: Полоса слева, value: tela-h3-style-bar }
+            - { label: Subtle bar, label.ru: Тонкая полоса, value: tela-h3-style-subtle }
+
+    -
+        id: tela-extras-h4
+        title: H4
+        title.ru: H4
+        type: heading
+        level: 3
+        collapsed: true
+    -
+        id: tela-h4-color-preset
+        title: H4 color
+        title.ru: Цвет H4
+        type: class-select
+        allowEmpty: false
+        default: tela-h4-color-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-h4-color-default }
+            - { label: Accent, label.ru: Акцент, value: tela-h4-color-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-h4-color-muted }
+            - { label: Sage, label.ru: Шалфей, value: tela-h4-color-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-h4-color-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-h4-color-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-h4-color-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-h4-color-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-h4-color-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-h4-color-slate }
+            - { label: Mint, label.ru: Мята, value: tela-h4-color-mint }
+            - { label: Plum, label.ru: Слива, value: tela-h4-color-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-h4-color-teal }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-h4-color-custom }
+    -
+        id: tela-h4-color-custom
+        title: H4 color (custom)
+        title.ru: Цвет H4 (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: false
+        default-light: '#3b4a5c'
+        default-dark: '#d4dde8'
+    -
+        id: tela-h4-style
+        title: H4 style
+        title.ru: Стиль H4
+        type: class-select
+        allowEmpty: false
+        default: tela-h4-style-none
+        options:
+            - { label: None, label.ru: Нет, value: tela-h4-style-none }
+            - { label: Underline, label.ru: Подчёркивание, value: tela-h4-style-underline }
+            - { label: Left bar, label.ru: Полоса слева, value: tela-h4-style-bar }
+            - { label: Subtle bar, label.ru: Тонкая полоса, value: tela-h4-style-subtle }
+
+    -
+        id: tela-extras-h5
+        title: H5
+        title.ru: H5
+        type: heading
+        level: 3
+        collapsed: true
+    -
+        id: tela-h5-color-preset
+        title: H5 color
+        title.ru: Цвет H5
+        type: class-select
+        allowEmpty: false
+        default: tela-h5-color-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-h5-color-default }
+            - { label: Accent, label.ru: Акцент, value: tela-h5-color-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-h5-color-muted }
+            - { label: Sage, label.ru: Шалфей, value: tela-h5-color-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-h5-color-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-h5-color-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-h5-color-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-h5-color-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-h5-color-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-h5-color-slate }
+            - { label: Mint, label.ru: Мята, value: tela-h5-color-mint }
+            - { label: Plum, label.ru: Слива, value: tela-h5-color-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-h5-color-teal }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-h5-color-custom }
+    -
+        id: tela-h5-color-custom
+        title: H5 color (custom)
+        title.ru: Цвет H5 (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: false
+        default-light: '#3b4a5c'
+        default-dark: '#d4dde8'
+    -
+        id: tela-h5-style
+        title: H5 style
+        title.ru: Стиль H5
+        type: class-select
+        allowEmpty: false
+        default: tela-h5-style-none
+        options:
+            - { label: None, label.ru: Нет, value: tela-h5-style-none }
+            - { label: Underline, label.ru: Подчёркивание, value: tela-h5-style-underline }
+            - { label: Left bar, label.ru: Полоса слева, value: tela-h5-style-bar }
+            - { label: Subtle bar, label.ru: Тонкая полоса, value: tela-h5-style-subtle }
+
+    -
+        id: tela-extras-h6
+        title: H6
+        title.ru: H6
+        type: heading
+        level: 3
+        collapsed: true
+    -
+        id: tela-h6-color-preset
+        title: H6 color
+        title.ru: Цвет H6
+        type: class-select
+        allowEmpty: false
+        default: tela-h6-color-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-h6-color-default }
+            - { label: Accent, label.ru: Акцент, value: tela-h6-color-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-h6-color-muted }
+            - { label: Sage, label.ru: Шалфей, value: tela-h6-color-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-h6-color-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-h6-color-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-h6-color-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-h6-color-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-h6-color-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-h6-color-slate }
+            - { label: Mint, label.ru: Мята, value: tela-h6-color-mint }
+            - { label: Plum, label.ru: Слива, value: tela-h6-color-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-h6-color-teal }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-h6-color-custom }
+    -
+        id: tela-h6-color-custom
+        title: H6 color (custom)
+        title.ru: Цвет H6 (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: false
+        default-light: '#3b4a5c'
+        default-dark: '#d4dde8'
+    -
+        id: tela-h6-style
+        title: H6 style
+        title.ru: Стиль H6
+        type: class-select
+        allowEmpty: false
+        default: tela-h6-style-none
+        options:
+            - { label: None, label.ru: Нет, value: tela-h6-style-none }
+            - { label: Underline, label.ru: Подчёркивание, value: tela-h6-style-underline }
+            - { label: Left bar, label.ru: Полоса слева, value: tela-h6-style-bar }
+            - { label: Subtle bar, label.ru: Тонкая полоса, value: tela-h6-style-subtle }
+
+    -
         id: tela-extras-decorations
         title: Text decorations
         title.ru: Оформление текста
-        description: Bold, italic, highlight colors
-        description.ru: Цвета жирного, курсива и выделения
         type: heading
         level: 2
         collapsed: true
@@ -447,7 +835,7 @@ settings:
         type: class-toggle
         default: false
     -
-        id: tela-bold-color-preset
+        id: tela-bold-preset
         title: Bold color
         title.ru: Цвет жирного текста
         type: class-select
@@ -456,13 +844,20 @@ settings:
         options:
             - { label: Theme default, label.ru: Как в теме, value: tela-bold-default }
             - { label: Accent, label.ru: Акцент, value: tela-bold-accent }
-            - { label: Warm, label.ru: Тёплый, value: tela-bold-warm }
-            - { label: Cool, label.ru: Холодный, value: tela-bold-cool }
-            - { label: Rose, label.ru: Пыльная роза, value: tela-bold-rose }
+            - { label: Muted, label.ru: Приглушённый, value: tela-bold-muted }
             - { label: Sage, label.ru: Шалфей, value: tela-bold-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-bold-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-bold-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-bold-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-bold-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-bold-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-bold-slate }
+            - { label: Mint, label.ru: Мята, value: tela-bold-mint }
+            - { label: Plum, label.ru: Слива, value: tela-bold-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-bold-teal }
             - { label: Custom…, label.ru: Свой цвет…, value: tela-bold-custom }
     -
-        id: tela-bold-color-custom
+        id: tela-bold-custom
         title: Bold color (custom)
         title.ru: Цвет жирного текста (свой)
         description: Used only when "Custom…" is selected above
@@ -474,7 +869,7 @@ settings:
         default-light: '#3b4a5c'
         default-dark: '#d4dde8'
     -
-        id: tela-italic-color-preset
+        id: tela-italic-preset
         title: Italic color
         title.ru: Цвет курсива
         type: class-select
@@ -483,13 +878,20 @@ settings:
         options:
             - { label: Theme default, label.ru: Как в теме, value: tela-italic-default }
             - { label: Accent, label.ru: Акцент, value: tela-italic-accent }
-            - { label: Warm, label.ru: Тёплый, value: tela-italic-warm }
-            - { label: Cool, label.ru: Холодный, value: tela-italic-cool }
-            - { label: Rose, label.ru: Пыльная роза, value: tela-italic-rose }
+            - { label: Muted, label.ru: Приглушённый, value: tela-italic-muted }
             - { label: Sage, label.ru: Шалфей, value: tela-italic-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-italic-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-italic-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-italic-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-italic-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-italic-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-italic-slate }
+            - { label: Mint, label.ru: Мята, value: tela-italic-mint }
+            - { label: Plum, label.ru: Слива, value: tela-italic-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-italic-teal }
             - { label: Custom…, label.ru: Свой цвет…, value: tela-italic-custom }
     -
-        id: tela-italic-color-custom
+        id: tela-italic-custom
         title: Italic color (custom)
         title.ru: Цвет курсива (свой)
         description: Used only when "Custom…" is selected above
@@ -501,21 +903,29 @@ settings:
         default-light: '#5a6b80'
         default-dark: '#a8b8ca'
     -
-        id: tela-highlight-color-preset
-        title: Highlight color
+        id: tela-highlight-preset
+        title: Highlight color (==text==)
         title.ru: Цвет выделения (==текст==)
         type: class-select
         allowEmpty: false
         default: tela-highlight-default
         options:
             - { label: Theme default, label.ru: Как в теме, value: tela-highlight-default }
-            - { label: Yellow, label.ru: Жёлтый, value: tela-highlight-yellow }
-            - { label: Green, label.ru: Зелёный, value: tela-highlight-green }
-            - { label: Blue, label.ru: Голубой, value: tela-highlight-blue }
-            - { label: Rose, label.ru: Розовый, value: tela-highlight-rose }
+            - { label: Accent, label.ru: Акцент, value: tela-highlight-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-highlight-muted }
+            - { label: Sage, label.ru: Шалфей, value: tela-highlight-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-highlight-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-highlight-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-highlight-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-highlight-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-highlight-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-highlight-slate }
+            - { label: Mint, label.ru: Мята, value: tela-highlight-mint }
+            - { label: Plum, label.ru: Слива, value: tela-highlight-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-highlight-teal }
             - { label: Custom…, label.ru: Свой цвет…, value: tela-highlight-custom }
     -
-        id: tela-highlight-color-custom
+        id: tela-highlight-custom
         title: Highlight color (custom)
         title.ru: Цвет выделения (свой)
         description: Used only when "Custom…" is selected above
@@ -526,6 +936,48 @@ settings:
         allowEmpty: false
         default-light: '#fff3b0'
         default-dark: '#4a4225'
+
+    -
+        id: tela-extras-latex
+        title: LaTeX
+        title.ru: LaTeX
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: tela-latex-preset
+        title: LaTeX color
+        title.ru: Цвет LaTeX
+        type: class-select
+        allowEmpty: false
+        default: tela-latex-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-latex-default }
+            - { label: Accent, label.ru: Акцент, value: tela-latex-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-latex-muted }
+            - { label: Sage, label.ru: Шалфей, value: tela-latex-sage }
+            - { label: Rose, label.ru: Нежная роза, value: tela-latex-dustyrose }
+            - { label: Terracotta, label.ru: Терракота, value: tela-latex-terracotta }
+            - { label: Sky, label.ru: Небо, value: tela-latex-sky }
+            - { label: Lavender, label.ru: Лаванда, value: tela-latex-lavender }
+            - { label: Amber, label.ru: Янтарь, value: tela-latex-amber }
+            - { label: Slate, label.ru: Сланец, value: tela-latex-slate }
+            - { label: Mint, label.ru: Мята, value: tela-latex-mint }
+            - { label: Plum, label.ru: Слива, value: tela-latex-plum }
+            - { label: Teal, label.ru: Бирюза, value: tela-latex-teal }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-latex-custom }
+    -
+        id: tela-latex-custom
+        title: LaTeX color (custom)
+        title.ru: Цвет LaTeX (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        allowEmpty: false
+        default-light: '#3b4a5c'
+        default-dark: '#d4dde8'
 
     -
         id: tela-extras-active-line
@@ -562,12 +1014,25 @@ settings:
         format: px
 */
 
+/* ============================== Palette ============================== */
+body {
+  --tela-pal-sage:       #7fb38a;
+  --tela-pal-dustyrose:  #e3c6d1;
+  --tela-pal-terracotta: #d08660;
+  --tela-pal-sky:        #7aacd4;
+  --tela-pal-lavender:   #a89ed4;
+  --tela-pal-amber:      #d4aa5c;
+  --tela-pal-slate:      #8a97ab;
+  --tela-pal-mint:       #6eb8a8;
+  --tela-pal-plum:       #9a7aa8;
+  --tela-pal-teal:       #5aa0a0;
+}
+
 /* ============================== Status bar ============================== */
 body.tela-full-status-bar:not(.is-mobile) .status-bar {
   --status-bar-position: relative;
   --status-bar-radius: 0;
 }
-
 body.tela-status-bar-flat:not(.is-mobile) .status-bar {
   --status-bar-border-width: 0;
 }
@@ -580,151 +1045,396 @@ body .callout {
 
 /* ============================== Tables ============================== */
 body .markdown-rendered table,
-body .cm-table-widget table {
-  width: var(--tela-table-width, auto);
-}
+body .cm-table-widget table { width: var(--tela-table-width, auto); }
+body.tela-table-center :is(.markdown-rendered table, .cm-table-widget table) { margin-inline: auto; }
+body :is(.markdown-rendered table th, .markdown-rendered table td, .cm-table-widget th, .cm-table-widget td) { border-width: var(--tela-table-border-width, 1px); }
+body :is(.markdown-rendered table th, .cm-table-widget th) { text-align: var(--tela-table-th-align, center); }
+body :is(.markdown-rendered table td, .cm-table-widget td) { text-align: var(--tela-table-td-align, left); }
+body.tela-table-header-bg :is(.markdown-rendered table th, .cm-table-widget th) { background-color: var(--background-secondary) !important; }
 
-body.tela-table-center .markdown-rendered table,
-body.tela-table-center .cm-table-widget table {
-  margin-inline: auto;
-}
+body.tela-table-hl-accent     { --tela-table-hl-current: color-mix(in srgb, var(--interactive-accent) 14%, transparent); }
+body.tela-table-hl-muted      { --tela-table-hl-current: var(--background-modifier-hover); }
+body.tela-table-hl-sage       { --tela-table-hl-current: color-mix(in srgb, var(--tela-pal-sage) 16%, transparent); }
+body.tela-table-hl-dustyrose  { --tela-table-hl-current: color-mix(in srgb, var(--tela-pal-dustyrose) 22%, transparent); }
+body.tela-table-hl-terracotta { --tela-table-hl-current: color-mix(in srgb, var(--tela-pal-terracotta) 16%, transparent); }
+body.tela-table-hl-sky        { --tela-table-hl-current: color-mix(in srgb, var(--tela-pal-sky) 16%, transparent); }
+body.tela-table-hl-lavender   { --tela-table-hl-current: color-mix(in srgb, var(--tela-pal-lavender) 16%, transparent); }
+body.tela-table-hl-amber      { --tela-table-hl-current: color-mix(in srgb, var(--tela-pal-amber) 16%, transparent); }
+body.tela-table-hl-slate      { --tela-table-hl-current: color-mix(in srgb, var(--tela-pal-slate) 16%, transparent); }
+body.tela-table-hl-mint       { --tela-table-hl-current: color-mix(in srgb, var(--tela-pal-mint) 16%, transparent); }
+body.tela-table-hl-plum       { --tela-table-hl-current: color-mix(in srgb, var(--tela-pal-plum) 16%, transparent); }
+body.tela-table-hl-teal       { --tela-table-hl-current: color-mix(in srgb, var(--tela-pal-teal) 16%, transparent); }
+body.tela-table-hl-custom     { --tela-table-hl-current: var(--tela-table-hl-custom); }
 
-body .markdown-rendered table th,
-body .markdown-rendered table td,
-body .cm-table-widget th,
-body .cm-table-widget td {
-  border-width: var(--tela-table-border-width, 1px);
+body:is(.tela-table-highlight-rows,.tela-table-highlight-cols,.tela-table-highlight-checkered) :is(
+  .markdown-rendered tbody tr:nth-child(even) td,
+  .cm-table-widget tbody tr:nth-child(even) td,
+  .markdown-rendered tbody td:nth-child(even),
+  .cm-table-widget tbody td:nth-child(even),
+  .markdown-rendered tbody tr:nth-child(odd) td:nth-child(odd),
+  .cm-table-widget tbody tr:nth-child(odd) td:nth-child(odd)
+) {
+  background-color: var(--tela-table-hl-current, var(--background-secondary)) !important;
 }
-
-body .markdown-rendered table th,
-body .cm-table-widget th {
-  text-align: var(--tela-table-th-align, center);
-}
-
-body .markdown-rendered table td,
-body .cm-table-widget td {
-  text-align: var(--tela-table-td-align, left);
-}
-
-body.tela-table-header-bg .markdown-rendered table th,
-body.tela-table-header-bg .cm-table-widget th {
-  background-color: var(--background-secondary);
-}
-
-body.tela-table-highlight-rows .markdown-rendered tbody tr:nth-child(even) td,
-body.tela-table-highlight-rows .cm-table-widget tbody tr:nth-child(even) td,
-body.tela-table-highlight-cols .markdown-rendered tbody td:nth-child(even),
-body.tela-table-highlight-cols .cm-table-widget tbody td:nth-child(even),
-body.tela-table-highlight-checkered .markdown-rendered tbody tr:nth-child(even) td:nth-child(even),
-body.tela-table-highlight-checkered .markdown-rendered tbody tr:nth-child(odd) td:nth-child(odd),
-body.tela-table-highlight-checkered .cm-table-widget tbody tr:nth-child(even) td:nth-child(even),
-body.tela-table-highlight-checkered .cm-table-widget tbody tr:nth-child(odd) td:nth-child(odd) {
-  background-color: var(--tela-table-hl-resolved, var(--background-secondary));
-}
-
-body.tela-table-hl-default { --tela-table-hl-resolved: var(--background-secondary); }
-body.tela-table-hl-accent  { --tela-table-hl-resolved: color-mix(in srgb, var(--interactive-accent) 14%, transparent); }
-body.tela-table-hl-muted   { --tela-table-hl-resolved: var(--background-modifier-hover); }
-body.tela-table-hl-warm    { --tela-table-hl-resolved: color-mix(in srgb, #d9a066 16%, transparent); }
-body.tela-table-hl-cool    { --tela-table-hl-resolved: color-mix(in srgb, #6ea8d8 16%, transparent); }
-body.tela-table-hl-custom  { --tela-table-hl-resolved: var(--tela-table-highlight-color-custom); }
 
 /* ============================== Tags ============================== */
-body a.tag,
-body .tag {
+body :is(a.tag, .tag) {
   border-radius: var(--tela-tag-radius, var(--radius-s));
   border-width: var(--tela-tag-border-width, 0);
 }
 
-body.tela-tag-bg-default a.tag, body.tela-tag-bg-default .tag { background-color: var(--tag-background); }
-body.tela-tag-bg-accent  a.tag, body.tela-tag-bg-accent  .tag { background-color: color-mix(in srgb, var(--interactive-accent) 18%, transparent); }
-body.tela-tag-bg-muted   a.tag, body.tela-tag-bg-muted   .tag { background-color: var(--background-modifier-hover); }
-body.tela-tag-bg-warm    a.tag, body.tela-tag-bg-warm    .tag { background-color: color-mix(in srgb, #d9a066 22%, transparent); }
-body.tela-tag-bg-cool    a.tag, body.tela-tag-bg-cool    .tag { background-color: color-mix(in srgb, #6ea8d8 22%, transparent); }
-body.tela-tag-bg-rose    a.tag, body.tela-tag-bg-rose    .tag { background-color: color-mix(in srgb, #d98a9e 22%, transparent); }
-body.tela-tag-bg-sage    a.tag, body.tela-tag-bg-sage    .tag { background-color: color-mix(in srgb, #8fb89a 22%, transparent); }
-body.tela-tag-bg-custom  a.tag, body.tela-tag-bg-custom  .tag { background-color: var(--tela-tag-bg-custom); }
+body.tela-tag-bg-accent     { --tela-tag-bg-current: color-mix(in srgb, var(--interactive-accent) 18%, transparent); }
+body.tela-tag-bg-muted      { --tela-tag-bg-current: var(--background-modifier-hover); }
+body.tela-tag-bg-sage       { --tela-tag-bg-current: color-mix(in srgb, var(--tela-pal-sage) 22%, transparent); }
+body.tela-tag-bg-dustyrose  { --tela-tag-bg-current: color-mix(in srgb, var(--tela-pal-dustyrose) 28%, transparent); }
+body.tela-tag-bg-terracotta { --tela-tag-bg-current: color-mix(in srgb, var(--tela-pal-terracotta) 22%, transparent); }
+body.tela-tag-bg-sky        { --tela-tag-bg-current: color-mix(in srgb, var(--tela-pal-sky) 22%, transparent); }
+body.tela-tag-bg-lavender   { --tela-tag-bg-current: color-mix(in srgb, var(--tela-pal-lavender) 22%, transparent); }
+body.tela-tag-bg-amber      { --tela-tag-bg-current: color-mix(in srgb, var(--tela-pal-amber) 22%, transparent); }
+body.tela-tag-bg-slate      { --tela-tag-bg-current: color-mix(in srgb, var(--tela-pal-slate) 22%, transparent); }
+body.tela-tag-bg-mint       { --tela-tag-bg-current: color-mix(in srgb, var(--tela-pal-mint) 22%, transparent); }
+body.tela-tag-bg-plum       { --tela-tag-bg-current: color-mix(in srgb, var(--tela-pal-plum) 22%, transparent); }
+body.tela-tag-bg-teal       { --tela-tag-bg-current: color-mix(in srgb, var(--tela-pal-teal) 22%, transparent); }
+body.tela-tag-bg-custom     { --tela-tag-bg-current: var(--tela-tag-bg-custom); }
 
-body.tela-tag-fg-default a.tag, body.tela-tag-fg-default .tag { color: var(--tag-color); }
-body.tela-tag-fg-accent  a.tag, body.tela-tag-fg-accent  .tag { color: var(--interactive-accent); }
-body.tela-tag-fg-muted   a.tag, body.tela-tag-fg-muted   .tag { color: var(--text-muted); }
-body.tela-tag-fg-warm    a.tag, body.tela-tag-fg-warm    .tag { color: #b07a3c; }
-body.tela-tag-fg-cool    a.tag, body.tela-tag-fg-cool    .tag { color: #4a80b0; }
-body.tela-tag-fg-custom  a.tag, body.tela-tag-fg-custom  .tag { color: var(--tela-tag-color-custom); }
+body:is(.tela-tag-bg-accent,.tela-tag-bg-muted,.tela-tag-bg-sage,.tela-tag-bg-dustyrose,.tela-tag-bg-terracotta,.tela-tag-bg-sky,.tela-tag-bg-lavender,.tela-tag-bg-amber,.tela-tag-bg-slate,.tela-tag-bg-mint,.tela-tag-bg-plum,.tela-tag-bg-teal,.tela-tag-bg-custom) :is(a.tag, .tag) {
+  background-color: var(--tela-tag-bg-current) !important;
+}
+
+body.tela-tag-fg-accent     { --tela-tag-fg-current: var(--interactive-accent); }
+body.tela-tag-fg-muted      { --tela-tag-fg-current: var(--text-muted); }
+body.tela-tag-fg-sage       { --tela-tag-fg-current: var(--tela-pal-sage); }
+body.tela-tag-fg-dustyrose  { --tela-tag-fg-current: var(--tela-pal-dustyrose); }
+body.tela-tag-fg-terracotta { --tela-tag-fg-current: var(--tela-pal-terracotta); }
+body.tela-tag-fg-sky        { --tela-tag-fg-current: var(--tela-pal-sky); }
+body.tela-tag-fg-lavender   { --tela-tag-fg-current: var(--tela-pal-lavender); }
+body.tela-tag-fg-amber      { --tela-tag-fg-current: var(--tela-pal-amber); }
+body.tela-tag-fg-slate      { --tela-tag-fg-current: var(--tela-pal-slate); }
+body.tela-tag-fg-mint       { --tela-tag-fg-current: var(--tela-pal-mint); }
+body.tela-tag-fg-plum       { --tela-tag-fg-current: var(--tela-pal-plum); }
+body.tela-tag-fg-teal       { --tela-tag-fg-current: var(--tela-pal-teal); }
+body.tela-tag-fg-custom     { --tela-tag-fg-current: var(--tela-tag-fg-custom); }
+
+body:is(.tela-tag-fg-accent,.tela-tag-fg-muted,.tela-tag-fg-sage,.tela-tag-fg-dustyrose,.tela-tag-fg-terracotta,.tela-tag-fg-sky,.tela-tag-fg-lavender,.tela-tag-fg-amber,.tela-tag-fg-slate,.tela-tag-fg-mint,.tela-tag-fg-plum,.tela-tag-fg-teal,.tela-tag-fg-custom) :is(a.tag, .tag) {
+  color: var(--tela-tag-fg-current) !important;
+}
 
 /* ============================== Lists ============================== */
-body.tela-list-styling {
-  --list-indent: var(--tela-list-indent, 1.5em);
-}
+body.tela-list-styling { --list-indent: var(--tela-list-indent, 1.5em); }
+body.tela-list-styling :is(.markdown-rendered li, .cm-content li) { margin-block: var(--tela-list-spacing, 0.075em); }
 
-body.tela-list-styling .markdown-rendered li,
-body.tela-list-styling .cm-content li {
-  margin-block: var(--tela-list-spacing, 0.075em);
-}
-
-body.tela-list-marker-default { --list-marker-color: var(--text-faint); }
-body.tela-list-marker-accent  { --list-marker-color: var(--interactive-accent); }
-body.tela-list-marker-muted   { --list-marker-color: var(--text-muted); }
-body.tela-list-marker-warm    { --list-marker-color: #b07a3c; }
-body.tela-list-marker-cool    { --list-marker-color: #4a80b0; }
-body.tela-list-marker-custom  { --list-marker-color: var(--tela-list-marker-custom); }
+body.tela-list-marker-accent     { --list-marker-color: var(--interactive-accent) !important; }
+body.tela-list-marker-muted      { --list-marker-color: var(--text-muted) !important; }
+body.tela-list-marker-sage       { --list-marker-color: var(--tela-pal-sage) !important; }
+body.tela-list-marker-dustyrose  { --list-marker-color: var(--tela-pal-dustyrose) !important; }
+body.tela-list-marker-terracotta { --list-marker-color: var(--tela-pal-terracotta) !important; }
+body.tela-list-marker-sky        { --list-marker-color: var(--tela-pal-sky) !important; }
+body.tela-list-marker-lavender   { --list-marker-color: var(--tela-pal-lavender) !important; }
+body.tela-list-marker-amber      { --list-marker-color: var(--tela-pal-amber) !important; }
+body.tela-list-marker-slate      { --list-marker-color: var(--tela-pal-slate) !important; }
+body.tela-list-marker-mint       { --list-marker-color: var(--tela-pal-mint) !important; }
+body.tela-list-marker-plum       { --list-marker-color: var(--tela-pal-plum) !important; }
+body.tela-list-marker-teal       { --list-marker-color: var(--tela-pal-teal) !important; }
+body.tela-list-marker-custom     { --list-marker-color: var(--tela-list-marker-custom) !important; }
 
 /* ============================== Code ============================== */
-body.tela-code-colors code,
-body.tela-code-colors pre {
-  border-radius: var(--tela-code-radius, var(--radius-s));
+body.tela-code-colors :is(code, pre) { border-radius: var(--tela-code-radius, var(--radius-s)); }
+
+body.tela-code-bg-accent     { --tela-code-bg-current: color-mix(in srgb, var(--interactive-accent) 12%, var(--background-primary)); }
+body.tela-code-bg-muted      { --tela-code-bg-current: var(--background-modifier-hover); }
+body.tela-code-bg-sage       { --tela-code-bg-current: color-mix(in srgb, var(--tela-pal-sage) 16%, var(--background-primary)); }
+body.tela-code-bg-dustyrose  { --tela-code-bg-current: color-mix(in srgb, var(--tela-pal-dustyrose) 22%, var(--background-primary)); }
+body.tela-code-bg-terracotta { --tela-code-bg-current: color-mix(in srgb, var(--tela-pal-terracotta) 16%, var(--background-primary)); }
+body.tela-code-bg-sky        { --tela-code-bg-current: color-mix(in srgb, var(--tela-pal-sky) 16%, var(--background-primary)); }
+body.tela-code-bg-lavender   { --tela-code-bg-current: color-mix(in srgb, var(--tela-pal-lavender) 16%, var(--background-primary)); }
+body.tela-code-bg-amber      { --tela-code-bg-current: color-mix(in srgb, var(--tela-pal-amber) 16%, var(--background-primary)); }
+body.tela-code-bg-slate      { --tela-code-bg-current: color-mix(in srgb, var(--tela-pal-slate) 16%, var(--background-primary)); }
+body.tela-code-bg-mint       { --tela-code-bg-current: color-mix(in srgb, var(--tela-pal-mint) 16%, var(--background-primary)); }
+body.tela-code-bg-plum       { --tela-code-bg-current: color-mix(in srgb, var(--tela-pal-plum) 16%, var(--background-primary)); }
+body.tela-code-bg-teal       { --tela-code-bg-current: color-mix(in srgb, var(--tela-pal-teal) 16%, var(--background-primary)); }
+body.tela-code-bg-custom     { --tela-code-bg-current: var(--tela-code-bg-custom); }
+
+body:is(.tela-code-bg-accent,.tela-code-bg-muted,.tela-code-bg-sage,.tela-code-bg-dustyrose,.tela-code-bg-terracotta,.tela-code-bg-sky,.tela-code-bg-lavender,.tela-code-bg-amber,.tela-code-bg-slate,.tela-code-bg-mint,.tela-code-bg-plum,.tela-code-bg-teal,.tela-code-bg-custom) :is(.markdown-rendered code, .cm-inline-code, pre) {
+  background-color: var(--tela-code-bg-current) !important;
 }
 
-body.tela-code-bg-default .markdown-rendered code,
-body.tela-code-bg-default .cm-inline-code,
-body.tela-code-bg-default pre { background-color: var(--code-background); }
+body.tela-code-fg-accent     { --tela-code-fg-current: var(--interactive-accent); }
+body.tela-code-fg-muted      { --tela-code-fg-current: var(--text-muted); }
+body.tela-code-fg-sage       { --tela-code-fg-current: var(--tela-pal-sage); }
+body.tela-code-fg-dustyrose  { --tela-code-fg-current: var(--tela-pal-dustyrose); }
+body.tela-code-fg-terracotta { --tela-code-fg-current: var(--tela-pal-terracotta); }
+body.tela-code-fg-sky        { --tela-code-fg-current: var(--tela-pal-sky); }
+body.tela-code-fg-lavender   { --tela-code-fg-current: var(--tela-pal-lavender); }
+body.tela-code-fg-amber      { --tela-code-fg-current: var(--tela-pal-amber); }
+body.tela-code-fg-slate      { --tela-code-fg-current: var(--tela-pal-slate); }
+body.tela-code-fg-mint       { --tela-code-fg-current: var(--tela-pal-mint); }
+body.tela-code-fg-plum       { --tela-code-fg-current: var(--tela-pal-plum); }
+body.tela-code-fg-teal       { --tela-code-fg-current: var(--tela-pal-teal); }
+body.tela-code-fg-custom     { --tela-code-fg-current: var(--tela-code-fg-custom); }
 
-body.tela-code-bg-accent .markdown-rendered code,
-body.tela-code-bg-accent .cm-inline-code,
-body.tela-code-bg-accent pre { background-color: color-mix(in srgb, var(--interactive-accent) 12%, var(--background-primary)); }
-
-body.tela-code-bg-muted .markdown-rendered code,
-body.tela-code-bg-muted .cm-inline-code,
-body.tela-code-bg-muted pre { background-color: var(--background-modifier-hover); }
-
-body.tela-code-bg-warm .markdown-rendered code,
-body.tela-code-bg-warm .cm-inline-code,
-body.tela-code-bg-warm pre { background-color: color-mix(in srgb, #d9a066 14%, var(--background-primary)); }
-
-body.tela-code-bg-cool .markdown-rendered code,
-body.tela-code-bg-cool .cm-inline-code,
-body.tela-code-bg-cool pre { background-color: color-mix(in srgb, #6ea8d8 14%, var(--background-primary)); }
-
-body.tela-code-bg-custom .markdown-rendered code,
-body.tela-code-bg-custom .cm-inline-code,
-body.tela-code-bg-custom pre { background-color: var(--tela-code-bg-custom); }
-
-body.tela-code-fg-default .markdown-rendered code,
-body.tela-code-fg-default .cm-inline-code,
-body.tela-code-fg-default pre { color: var(--code-normal); }
-
-body.tela-code-fg-accent .markdown-rendered code,
-body.tela-code-fg-accent .cm-inline-code,
-body.tela-code-fg-accent pre { color: var(--interactive-accent); }
-
-body.tela-code-fg-muted .markdown-rendered code,
-body.tela-code-fg-muted .cm-inline-code,
-body.tela-code-fg-muted pre { color: var(--text-muted); }
-
-body.tela-code-fg-warm .markdown-rendered code,
-body.tela-code-fg-warm .cm-inline-code,
-body.tela-code-fg-warm pre { color: #b07a3c; }
-
-body.tela-code-fg-cool .markdown-rendered code,
-body.tela-code-fg-cool .cm-inline-code,
-body.tela-code-fg-cool pre { color: #4a80b0; }
-
-body.tela-code-fg-custom .markdown-rendered code,
-body.tela-code-fg-custom .cm-inline-code,
-body.tela-code-fg-custom pre { color: var(--tela-code-color-custom); }
+body:is(.tela-code-fg-accent,.tela-code-fg-muted,.tela-code-fg-sage,.tela-code-fg-dustyrose,.tela-code-fg-terracotta,.tela-code-fg-sky,.tela-code-fg-lavender,.tela-code-fg-amber,.tela-code-fg-slate,.tela-code-fg-mint,.tela-code-fg-plum,.tela-code-fg-teal,.tela-code-fg-custom) :is(.markdown-rendered code, .cm-inline-code, pre) {
+  color: var(--tela-code-fg-current) !important;
+}
 
 /* ============================== Quotes ============================== */
-body.tela-quote-border-default .markdown-rendered blockquote,
-body.tela-quote-border-default .cm-content blockquote { border-color: var(--background-modifier-border); }
-body.tela-quote-border-accent .markdown-rendered blockquote,
-body.tela-quote-border-accent .cm-content blockquote { border-color: var(--interactive-accent);
+body.tela-quote-border-accent     { --tela-quote-border-current: var(--interactive-accent); }
+body.tela-quote-border-muted      { --tela-quote-border-current: var(--text-muted); }
+body.tela-quote-border-sage       { --tela-quote-border-current: var(--tela-pal-sage); }
+body.tela-quote-border-dustyrose  { --tela-quote-border-current: var(--tela-pal-dustyrose); }
+body.tela-quote-border-terracotta { --tela-quote-border-current: var(--tela-pal-terracotta); }
+body.tela-quote-border-sky        { --tela-quote-border-current: var(--tela-pal-sky); }
+body.tela-quote-border-lavender   { --tela-quote-border-current: var(--tela-pal-lavender); }
+body.tela-quote-border-amber      { --tela-quote-border-current: var(--tela-pal-amber); }
+body.tela-quote-border-slate      { --tela-quote-border-current: var(--tela-pal-slate); }
+body.tela-quote-border-mint       { --tela-quote-border-current: var(--tela-pal-mint); }
+body.tela-quote-border-plum       { --tela-quote-border-current: var(--tela-pal-plum); }
+body.tela-quote-border-teal       { --tela-quote-border-current: var(--tela-pal-teal); }
+body.tela-quote-border-custom     { --tela-quote-border-current: var(--tela-quote-border-custom); }
+
+body:is(.tela-quote-border-accent,.tela-quote-border-muted,.tela-quote-border-sage,.tela-quote-border-dustyrose,.tela-quote-border-terracotta,.tela-quote-border-sky,.tela-quote-border-lavender,.tela-quote-border-amber,.tela-quote-border-slate,.tela-quote-border-mint,.tela-quote-border-plum,.tela-quote-border-teal,.tela-quote-border-custom) :is(.markdown-rendered blockquote, .cm-content blockquote) {
+  border-color: var(--tela-quote-border-current) !important;
+}
+
+body.tela-quote-bg-accent     { --tela-quote-bg-current: color-mix(in srgb, var(--interactive-accent) 10%, transparent); }
+body.tela-quote-bg-muted      { --tela-quote-bg-current: var(--background-modifier-hover); }
+body.tela-quote-bg-sage       { --tela-quote-bg-current: color-mix(in srgb, var(--tela-pal-sage) 14%, transparent); }
+body.tela-quote-bg-dustyrose  { --tela-quote-bg-current: color-mix(in srgb, var(--tela-pal-dustyrose) 20%, transparent); }
+body.tela-quote-bg-terracotta { --tela-quote-bg-current: color-mix(in srgb, var(--tela-pal-terracotta) 14%, transparent); }
+body.tela-quote-bg-sky        { --tela-quote-bg-current: color-mix(in srgb, var(--tela-pal-sky) 14%, transparent); }
+body.tela-quote-bg-lavender   { --tela-quote-bg-current: color-mix(in srgb, var(--tela-pal-lavender) 14%, transparent); }
+body.tela-quote-bg-amber      { --tela-quote-bg-current: color-mix(in srgb, var(--tela-pal-amber) 14%, transparent); }
+body.tela-quote-bg-slate      { --tela-quote-bg-current: color-mix(in srgb, var(--tela-pal-slate) 14%, transparent); }
+body.tela-quote-bg-mint       { --tela-quote-bg-current: color-mix(in srgb, var(--tela-pal-mint) 14%, transparent); }
+body.tela-quote-bg-plum       { --tela-quote-bg-current: color-mix(in srgb, var(--tela-pal-plum) 14%, transparent); }
+body.tela-quote-bg-teal       { --tela-quote-bg-current: color-mix(in srgb, var(--tela-pal-teal) 14%, transparent); }
+body.tela-quote-bg-custom     { --tela-quote-bg-current: var(--tela-quote-bg-custom); }
+
+body:is(.tela-quote-bg-accent,.tela-quote-bg-muted,.tela-quote-bg-sage,.tela-quote-bg-dustyrose,.tela-quote-bg-terracotta,.tela-quote-bg-sky,.tela-quote-bg-lavender,.tela-quote-bg-amber,.tela-quote-bg-slate,.tela-quote-bg-mint,.tela-quote-bg-plum,.tela-quote-bg-teal,.tela-quote-bg-custom) :is(.markdown-rendered blockquote, .cm-content blockquote) {
+  background-color: var(--tela-quote-bg-current) !important;
+}
+
+/* ============================== Headings: colors ============================== */
+body.tela-h1-color-accent     { --tela-h1-resolved: var(--interactive-accent); }
+body.tela-h1-color-muted      { --tela-h1-resolved: var(--text-muted); }
+body.tela-h1-color-sage       { --tela-h1-resolved: var(--tela-pal-sage); }
+body.tela-h1-color-dustyrose  { --tela-h1-resolved: var(--tela-pal-dustyrose); }
+body.tela-h1-color-terracotta { --tela-h1-resolved: var(--tela-pal-terracotta); }
+body.tela-h1-color-sky        { --tela-h1-resolved: var(--tela-pal-sky); }
+body.tela-h1-color-lavender   { --tela-h1-resolved: var(--tela-pal-lavender); }
+body.tela-h1-color-amber      { --tela-h1-resolved: var(--tela-pal-amber); }
+body.tela-h1-color-slate      { --tela-h1-resolved: var(--tela-pal-slate); }
+body.tela-h1-color-mint       { --tela-h1-resolved: var(--tela-pal-mint); }
+body.tela-h1-color-plum       { --tela-h1-resolved: var(--tela-pal-plum); }
+body.tela-h1-color-teal       { --tela-h1-resolved: var(--tela-pal-teal); }
+body.tela-h1-color-custom     { --tela-h1-resolved: var(--tela-h1-color-custom); }
+body:is(.tela-h1-color-accent,.tela-h1-color-muted,.tela-h1-color-sage,.tela-h1-color-dustyrose,.tela-h1-color-terracotta,.tela-h1-color-sky,.tela-h1-color-lavender,.tela-h1-color-amber,.tela-h1-color-slate,.tela-h1-color-mint,.tela-h1-color-plum,.tela-h1-color-teal,.tela-h1-color-custom) :is(.markdown-rendered h1, .cm-header-1) {
+  color: var(--tela-h1-resolved) !important;
+}
+
+body.tela-h2-color-accent     { --tela-h2-resolved: var(--interactive-accent); }
+body.tela-h2-color-muted      { --tela-h2-resolved: var(--text-muted); }
+body.tela-h2-color-sage       { --tela-h2-resolved: var(--tela-pal-sage); }
+body.tela-h2-color-dustyrose  { --tela-h2-resolved: var(--tela-pal-dustyrose); }
+body.tela-h2-color-terracotta { --tela-h2-resolved: var(--tela-pal-terracotta); }
+body.tela-h2-color-sky        { --tela-h2-resolved: var(--tela-pal-sky); }
+body.tela-h2-color-lavender   { --tela-h2-resolved: var(--tela-pal-lavender); }
+body.tela-h2-color-amber      { --tela-h2-resolved: var(--tela-pal-amber); }
+body.tela-h2-color-slate      { --tela-h2-resolved: var(--tela-pal-slate); }
+body.tela-h2-color-mint       { --tela-h2-resolved: var(--tela-pal-mint); }
+body.tela-h2-color-plum       { --tela-h2-resolved: var(--tela-pal-plum); }
+body.tela-h2-color-teal       { --tela-h2-resolved: var(--tela-pal-teal); }
+body.tela-h2-color-custom     { --tela-h2-resolved: var(--tela-h2-color-custom); }
+body:is(.tela-h2-color-accent,.tela-h2-color-muted,.tela-h2-color-sage,.tela-h2-color-dustyrose,.tela-h2-color-terracotta,.tela-h2-color-sky,.tela-h2-color-lavender,.tela-h2-color-amber,.tela-h2-color-slate,.tela-h2-color-mint,.tela-h2-color-plum,.tela-h2-color-teal,.tela-h2-color-custom) :is(.markdown-rendered h2, .cm-header-2) {
+  color: var(--tela-h2-resolved) !important;
+}
+
+body.tela-h3-color-accent     { --tela-h3-resolved: var(--interactive-accent); }
+body.tela-h3-color-muted      { --tela-h3-resolved: var(--text-muted); }
+body.tela-h3-color-sage       { --tela-h3-resolved: var(--tela-pal-sage); }
+body.tela-h3-color-dustyrose  { --tela-h3-resolved: var(--tela-pal-dustyrose); }
+body.tela-h3-color-terracotta { --tela-h3-resolved: var(--tela-pal-terracotta); }
+body.tela-h3-color-sky        { --tela-h3-resolved: var(--tela-pal-sky); }
+body.tela-h3-color-lavender   { --tela-h3-resolved: var(--tela-pal-lavender); }
+body.tela-h3-color-amber      { --tela-h3-resolved: var(--tela-pal-amber); }
+body.tela-h3-color-slate      { --tela-h3-resolved: var(--tela-pal-slate); }
+body.tela-h3-color-mint       { --tela-h3-resolved: var(--tela-pal-mint); }
+body.tela-h3-color-plum       { --tela-h3-resolved: var(--tela-pal-plum); }
+body.tela-h3-color-teal       { --tela-h3-resolved: var(--tela-pal-teal); }
+body.tela-h3-color-custom     { --tela-h3-resolved: var(--tela-h3-color-custom); }
+body:is(.tela-h3-color-accent,.tela-h3-color-muted,.tela-h3-color-sage,.tela-h3-color-dustyrose,.tela-h3-color-terracotta,.tela-h3-color-sky,.tela-h3-color-lavender,.tela-h3-color-amber,.tela-h3-color-slate,.tela-h3-color-mint,.tela-h3-color-plum,.tela-h3-color-teal,.tela-h3-color-custom) :is(.markdown-rendered h3, .cm-header-3) {
+  color: var(--tela-h3-resolved) !important;
+}
+
+body.tela-h4-color-accent     { --tela-h4-resolved: var(--interactive-accent); }
+body.tela-h4-color-muted      { --tela-h4-resolved: var(--text-muted); }
+body.tela-h4-color-sage       { --tela-h4-resolved: var(--tela-pal-sage); }
+body.tela-h4-color-dustyrose  { --tela-h4-resolved: var(--tela-pal-dustyrose); }
+body.tela-h4-color-terracotta { --tela-h4-resolved: var(--tela-pal-terracotta); }
+body.tela-h4-color-sky        { --tela-h4-resolved: var(--tela-pal-sky); }
+body.tela-h4-color-lavender   { --tela-h4-resolved: var(--tela-pal-lavender); }
+body.tela-h4-color-amber      { --tela-h4-resolved: var(--tela-pal-amber); }
+body.tela-h4-color-slate      { --tela-h4-resolved: var(--tela-pal-slate); }
+body.tela-h4-color-mint       { --tela-h4-resolved: var(--tela-pal-mint); }
+body.tela-h4-color-plum       { --tela-h4-resolved: var(--tela-pal-plum); }
+body.tela-h4-color-teal       { --tela-h4-resolved: var(--tela-pal-teal); }
+body.tela-h4-color-custom     { --tela-h4-resolved: var(--tela-h4-color-custom); }
+body:is(.tela-h4-color-accent,.tela-h4-color-muted,.tela-h4-color-sage,.tela-h4-color-dustyrose,.tela-h4-color-terracotta,.tela-h4-color-sky,.tela-h4-color-lavender,.tela-h4-color-amber,.tela-h4-color-slate,.tela-h4-color-mint,.tela-h4-color-plum,.tela-h4-color-teal,.tela-h4-color-custom) :is(.markdown-rendered h4, .cm-header-4) {
+  color: var(--tela-h4-resolved) !important;
+}
+
+body.tela-h5-color-accent     { --tela-h5-resolved: var(--interactive-accent); }
+body.tela-h5-color-muted      { --tela-h5-resolved: var(--text-muted); }
+body.tela-h5-color-sage       { --tela-h5-resolved: var(--tela-pal-sage); }
+body.tela-h5-color-dustyrose  { --tela-h5-resolved: var(--tela-pal-dustyrose); }
+body.tela-h5-color-terracotta { --tela-h5-resolved: var(--tela-pal-terracotta); }
+body.tela-h5-color-sky        { --tela-h5-resolved: var(--tela-pal-sky); }
+body.tela-h5-color-lavender   { --tela-h5-resolved: var(--tela-pal-lavender); }
+body.tela-h5-color-amber      { --tela-h5-resolved: var(--tela-pal-amber); }
+body.tela-h5-color-slate      { --tela-h5-resolved: var(--tela-pal-slate); }
+body.tela-h5-color-mint       { --tela-h5-resolved: var(--tela-pal-mint); }
+body.tela-h5-color-plum       { --tela-h5-resolved: var(--tela-pal-plum); }
+body.tela-h5-color-teal       { --tela-h5-resolved: var(--tela-pal-teal); }
+body.tela-h5-color-custom     { --tela-h5-resolved: var(--tela-h5-color-custom); }
+body:is(.tela-h5-color-accent,.tela-h5-color-muted,.tela-h5-color-sage,.tela-h5-color-dustyrose,.tela-h5-color-terracotta,.tela-h5-color-sky,.tela-h5-color-lavender,.tela-h5-color-amber,.tela-h5-color-slate,.tela-h5-color-mint,.tela-h5-color-plum,.tela-h5-color-teal,.tela-h5-color-custom) :is(.markdown-rendered h5, .cm-header-5) {
+  color: var(--tela-h5-resolved) !important;
+}
+
+body.tela-h6-color-accent     { --tela-h6-resolved: var(--interactive-accent); }
+body.tela-h6-color-muted      { --tela-h6-resolved: var(--text-muted); }
+body.tela-h6-color-sage       { --tela-h6-resolved: var(--tela-pal-sage); }
+body.tela-h6-color-dustyrose  { --tela-h6-resolved: var(--tela-pal-dustyrose); }
+body.tela-h6-color-terracotta { --tela-h6-resolved: var(--tela-pal-terracotta); }
+body.tela-h6-color-sky        { --tela-h6-resolved: var(--tela-pal-sky); }
+body.tela-h6-color-lavender   { --tela-h6-resolved: var(--tela-pal-lavender); }
+body.tela-h6-color-amber      { --tela-h6-resolved: var(--tela-pal-amber); }
+body.tela-h6-color-slate      { --tela-h6-resolved: var(--tela-pal-slate); }
+body.tela-h6-color-mint       { --tela-h6-resolved: var(--tela-pal-mint); }
+body.tela-h6-color-plum       { --tela-h6-resolved: var(--tela-pal-plum); }
+body.tela-h6-color-teal       { --tela-h6-resolved: var(--tela-pal-teal); }
+body.tela-h6-color-custom     { --tela-h6-resolved: var(--tela-h6-color-custom); }
+body:is(.tela-h6-color-accent,.tela-h6-color-muted,.tela-h6-color-sage,.tela-h6-color-dustyrose,.tela-h6-color-terracotta,.tela-h6-color-sky,.tela-h6-color-lavender,.tela-h6-color-amber,.tela-h6-color-slate,.tela-h6-color-mint,.tela-h6-color-plum,.tela-h6-color-teal,.tela-h6-color-custom) :is(.markdown-rendered h6, .cm-header-6) {
+  color: var(--tela-h6-resolved) !important;
+}
+
+/* ============================== Headings: styles ============================== */
+/* H1 */
+body.tela-h1-style-underline :is(.markdown-rendered h1, .cm-header-1) { border-bottom: 1px solid var(--background-modifier-border); padding-bottom: 0.25em; }
+body.tela-h1-style-bar :is(.markdown-rendered h1, .cm-header-1) { border-left: 3px solid var(--tela-h1-resolved, var(--interactive-accent)); padding-left: 0.6em; }
+body.tela-h1-style-subtle :is(.markdown-rendered h1, .cm-header-1) { border-left: 2px solid var(--background-modifier-border); padding-left: 0.5em; }
+
+/* H2 */
+body.tela-h2-style-underline :is(.markdown-rendered h2, .cm-header-2) { border-bottom: 1px solid var(--background-modifier-border); padding-bottom: 0.25em; }
+body.tela-h2-style-bar :is(.markdown-rendered h2, .cm-header-2) { border-left: 3px solid var(--tela-h2-resolved, var(--interactive-accent)); padding-left: 0.6em; }
+body.tela-h2-style-subtle :is(.markdown-rendered h2, .cm-header-2) { border-left: 2px solid var(--background-modifier-border); padding-left: 0.5em; }
+
+/* H3 */
+body.tela-h3-style-underline :is(.markdown-rendered h3, .cm-header-3) { border-bottom: 1px solid var(--background-modifier-border); padding-bottom: 0.25em; }
+body.tela-h3-style-bar :is(.markdown-rendered h3, .cm-header-3) { border-left: 3px solid var(--tela-h3-resolved, var(--interactive-accent)); padding-left: 0.6em; }
+body.tela-h3-style-subtle :is(.markdown-rendered h3, .cm-header-3) { border-left: 2px solid var(--background-modifier-border); padding-left: 0.5em; }
+
+/* H4 */
+body.tela-h4-style-underline :is(.markdown-rendered h4, .cm-header-4) { border-bottom: 1px solid var(--background-modifier-border); padding-bottom: 0.25em; }
+body.tela-h4-style-bar :is(.markdown-rendered h4, .cm-header-4) { border-left: 3px solid var(--tela-h4-resolved, var(--interactive-accent)); padding-left: 0.6em; }
+body.tela-h4-style-subtle :is(.markdown-rendered h4, .cm-header-4) { border-left: 2px solid var(--background-modifier-border); padding-left: 0.5em; }
+
+/* H5 */
+body.tela-h5-style-underline :is(.markdown-rendered h5, .cm-header-5) { border-bottom: 1px solid var(--background-modifier-border); padding-bottom: 0.25em; }
+body.tela-h5-style-bar :is(.markdown-rendered h5, .cm-header-5) { border-left: 3px solid var(--tela-h5-resolved, var(--interactive-accent)); padding-left: 0.6em; }
+body.tela-h5-style-subtle :is(.markdown-rendered h5, .cm-header-5) { border-left: 2px solid var(--background-modifier-border); padding-left: 0.5em; }
+
+/* H6 */
+body.tela-h6-style-underline :is(.markdown-rendered h6, .cm-header-6) { border-bottom: 1px solid var(--background-modifier-border); padding-bottom: 0.25em; }
+body.tela-h6-style-bar :is(.markdown-rendered h6, .cm-header-6) { border-left: 3px solid var(--tela-h6-resolved, var(--interactive-accent)); padding-left: 0.6em; }
+body.tela-h6-style-subtle :is(.markdown-rendered h6, .cm-header-6) { border-left: 2px solid var(--background-modifier-border); padding-left: 0.5em; }
+
+/* ============================== Decorations: Bold ============================== */
+body.tela-decorations.tela-bold-accent     { --tela-bold-current: var(--interactive-accent); }
+body.tela-decorations.tela-bold-muted      { --tela-bold-current: var(--text-muted); }
+body.tela-decorations.tela-bold-sage       { --tela-bold-current: var(--tela-pal-sage); }
+body.tela-decorations.tela-bold-dustyrose  { --tela-bold-current: var(--tela-pal-dustyrose); }
+body.tela-decorations.tela-bold-terracotta { --tela-bold-current: var(--tela-pal-terracotta); }
+body.tela-decorations.tela-bold-sky        { --tela-bold-current: var(--tela-pal-sky); }
+body.tela-decorations.tela-bold-lavender   { --tela-bold-current: var(--tela-pal-lavender); }
+body.tela-decorations.tela-bold-amber      { --tela-bold-current: var(--tela-pal-amber); }
+body.tela-decorations.tela-bold-slate      { --tela-bold-current: var(--tela-pal-slate); }
+body.tela-decorations.tela-bold-mint       { --tela-bold-current: var(--tela-pal-mint); }
+body.tela-decorations.tela-bold-plum       { --tela-bold-current: var(--tela-pal-plum); }
+body.tela-decorations.tela-bold-teal       { --tela-bold-current: var(--tela-pal-teal); }
+body.tela-decorations.tela-bold-custom     { --tela-bold-current: var(--tela-bold-custom); }
+
+body.tela-decorations:is(.tela-bold-accent,.tela-bold-muted,.tela-bold-sage,.tela-bold-dustyrose,.tela-bold-terracotta,.tela-bold-sky,.tela-bold-lavender,.tela-bold-amber,.tela-bold-slate,.tela-bold-mint,.tela-bold-plum,.tela-bold-teal,.tela-bold-custom) :is(strong, b, .cm-strong, .cm-formatting-strong) {
+  color: var(--tela-bold-current) !important;
+}
+
+/* ============================== Decorations: Italic ============================== */
+body.tela-decorations.tela-italic-accent     { --tela-italic-current: var(--interactive-accent); }
+body.tela-decorations.tela-italic-muted      { --tela-italic-current: var(--text-muted); }
+body.tela-decorations.tela-italic-sage       { --tela-italic-current: var(--tela-pal-sage); }
+body.tela-decorations.tela-italic-dustyrose  { --tela-italic-current: var(--tela-pal-dustyrose); }
+body.tela-decorations.tela-italic-terracotta { --tela-italic-current: var(--tela-pal-terracotta); }
+body.tela-decorations.tela-italic-sky        { --tela-italic-current: var(--tela-pal-sky); }
+body.tela-decorations.tela-italic-lavender   { --tela-italic-current: var(--tela-pal-lavender); }
+body.tela-decorations.tela-italic-amber      { --tela-italic-current: var(--tela-pal-amber); }
+body.tela-decorations.tela-italic-slate      { --tela-italic-current: var(--tela-pal-slate); }
+body.tela-decorations.tela-italic-mint       { --tela-italic-current: var(--tela-pal-mint); }
+body.tela-decorations.tela-italic-plum       { --tela-italic-current: var(--tela-pal-plum); }
+body.tela-decorations.tela-italic-teal       { --tela-italic-current: var(--tela-pal-teal); }
+body.tela-decorations.tela-italic-custom     { --tela-italic-current: var(--tela-italic-custom); }
+
+body.tela-decorations:is(.tela-italic-accent,.tela-italic-muted,.tela-italic-sage,.tela-italic-dustyrose,.tela-italic-terracotta,.tela-italic-sky,.tela-italic-lavender,.tela-italic-amber,.tela-italic-slate,.tela-italic-mint,.tela-italic-plum,.tela-italic-teal,.tela-italic-custom) :is(em, i, .cm-em, .cm-formatting-em) {
+  color: var(--tela-italic-current) !important;
+}
+
+/* ============================== Decorations: Highlight ============================== */
+body.tela-decorations.tela-highlight-accent     { --tela-highlight-current: color-mix(in srgb, var(--interactive-accent) 35%, transparent); }
+body.tela-decorations.tela-highlight-muted      { --tela-highlight-current: var(--background-modifier-hover); }
+body.tela-decorations.tela-highlight-sage       { --tela-highlight-current: color-mix(in srgb, var(--tela-pal-sage) 40%, transparent); }
+body.tela-decorations.tela-highlight-dustyrose  { --tela-highlight-current: color-mix(in srgb, var(--tela-pal-dustyrose) 50%, transparent); }
+body.tela-decorations.tela-highlight-terracotta { --tela-highlight-current: color-mix(in srgb, var(--tela-pal-terracotta) 40%, transparent); }
+body.tela-decorations.tela-highlight-sky        { --tela-highlight-current: color-mix(in srgb, var(--tela-pal-sky) 40%, transparent); }
+body.tela-decorations.tela-highlight-lavender   { --tela-highlight-current: color-mix(in srgb, var(--tela-pal-lavender) 40%, transparent); }
+body.tela-decorations.tela-highlight-amber      { --tela-highlight-current: color-mix(in srgb, var(--tela-pal-amber) 45%, transparent); }
+body.tela-decorations.tela-highlight-slate      { --tela-highlight-current: color-mix(in srgb, var(--tela-pal-slate) 40%, transparent); }
+body.tela-decorations.tela-highlight-mint       { --tela-highlight-current: color-mix(in srgb, var(--tela-pal-mint) 40%, transparent); }
+body.tela-decorations.tela-highlight-plum       { --tela-highlight-current: color-mix(in srgb, var(--tela-pal-plum) 40%, transparent); }
+body.tela-decorations.tela-highlight-teal       { --tela-highlight-current: color-mix(in srgb, var(--tela-pal-teal) 40%, transparent); }
+body.tela-decorations.tela-highlight-custom     { --tela-highlight-current: var(--tela-highlight-custom); }
+
+body.tela-decorations:is(.tela-highlight-accent,.tela-highlight-muted,.tela-highlight-sage,.tela-highlight-dustyrose,.tela-highlight-terracotta,.tela-highlight-sky,.tela-highlight-lavender,.tela-highlight-amber,.tela-highlight-slate,.tela-highlight-mint,.tela-highlight-plum,.tela-highlight-teal,.tela-highlight-custom) :is(mark, .cm-highlight, .cm-highlight-format) {
+  background-color: var(--tela-highlight-current) !important;
+  color: inherit !important;
+}
+
+/* ============================== LaTeX ============================== */
+body.tela-latex-accent     { --tela-latex-current: var(--interactive-accent); }
+body.tela-latex-muted      { --tela-latex-current: var(--text-muted); }
+body.tela-latex-sage       { --tela-latex-current: var(--tela-pal-sage); }
+body.tela-latex-dustyrose  { --tela-latex-current: var(--tela-pal-dustyrose); }
+body.tela-latex-terracotta { --tela-latex-current: var(--tela-pal-terracotta); }
+body.tela-latex-sky        { --tela-latex-current: var(--tela-pal-sky); }
+body.tela-latex-lavender   { --tela-latex-current: var(--tela-pal-lavender); }
+body.tela-latex-amber      { --tela-latex-current: var(--tela-pal-amber); }
+body.tela-latex-slate      { --tela-latex-current: var(--tela-pal-slate); }
+body.tela-latex-mint       { --tela-latex-current: var(--tela-pal-mint); }
+body.tela-latex-plum       { --tela-latex-current: var(--tela-pal-plum); }
+body.tela-latex-teal       { --tela-latex-current: var(--tela-pal-teal); }
+body.tela-latex-custom     { --tela-latex-current: var(--tela-latex-custom); }
+
+body:is(.tela-latex-accent,.tela-latex-muted,.tela-latex-sage,.tela-latex-dustyrose,.tela-latex-terracotta,.tela-latex-sky,.tela-latex-lavender,.tela-latex-amber,.tela-latex-slate,.tela-latex-mint,.tela-latex-plum,.tela-latex-teal,.tela-latex-custom) mjx-container,
+body:is(.tela-latex-accent,.tela-latex-muted,.tela-latex-sage,.tela-latex-dustyrose,.tela-latex-terracotta,.tela-latex-sky,.tela-latex-lavender,.tela-latex-amber,.tela-latex-slate,.tela-latex-mint,.tela-latex-plum,.tela-latex-teal,.tela-latex-custom) mjx-container * {
+  color: var(--tela-latex-current) !important;
+}
+
+/* ============================== Active line ============================== */
+body.tela-active-line-highlight .cm-active {
+  background-color: color-mix(in srgb, var(--background-secondary) 60%, transparent) !important;
+}
+body.tela-active-line-border .cm-active {
+  box-shadow: inset 3px 0 0 var(--background-modifier-border);
+  border-radius: 2px;
+}
+
+/* ============================== Embeds & images ============================== */
+body :is(.markdown-embed, .internal-embed img, .markdown-rendered img) {
+  border-radius: var(--tela-embed-radius, var(--radius-s));
+}
