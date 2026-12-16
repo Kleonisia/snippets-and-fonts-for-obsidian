@@ -116,12 +116,10 @@ settings:
         id: tela-table-header-bg
         title: Header background
         title.ru: Фон заголовков
-        type: variable-themed-color
-        format: hex
-        opacity: false
-        allowEmpty: true
-        default-light: '#'
-        default-dark: '#'
+        description: Tint table header row with theme secondary background
+        description.ru: Подсветить строку заголовков фоном вторичного цвета темы
+        type: class-toggle
+        default: false
     -
         id: tela-table-highlight
         title: Row/column highlight
@@ -138,12 +136,28 @@ settings:
         id: tela-table-highlight-color
         title: Highlight color
         title.ru: Цвет подсветки
+        type: class-select
+        allowEmpty: false
+        default: tela-table-hl-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-table-hl-default }
+            - { label: Soft accent, label.ru: Мягкий акцент, value: tela-table-hl-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-table-hl-muted }
+            - { label: Warm sand, label.ru: Тёплый песок, value: tela-table-hl-warm }
+            - { label: Cool mist, label.ru: Холодная дымка, value: tela-table-hl-cool }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-table-hl-custom }
+    -
+        id: tela-table-highlight-color-custom
+        title: Highlight color (custom)
+        title.ru: Цвет подсветки (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
         type: variable-themed-color
         format: hex
         opacity: false
-        allowEmpty: true
-        default-light: '#'
-        default-dark: '#'
+        allowEmpty: false
+        default-light: '#eef3f8'
+        default-dark: '#2b3440'
 
     -
         id: tela-extras-tags
@@ -170,25 +184,59 @@ settings:
         default: 0
         format: px
     -
-        id: tela-tag-bg
+        id: tela-tag-bg-preset
         title: Tag background
         title.ru: Фон тегов
+        type: class-select
+        allowEmpty: false
+        default: tela-tag-bg-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-tag-bg-default }
+            - { label: Soft accent, label.ru: Мягкий акцент, value: tela-tag-bg-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-tag-bg-muted }
+            - { label: Warm sand, label.ru: Тёплый песок, value: tela-tag-bg-warm }
+            - { label: Cool mist, label.ru: Холодная дымка, value: tela-tag-bg-cool }
+            - { label: Rose, label.ru: Пыльная роза, value: tela-tag-bg-rose }
+            - { label: Sage, label.ru: Шалфей, value: tela-tag-bg-sage }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-tag-bg-custom }
+    -
+        id: tela-tag-bg-custom
+        title: Tag background (custom)
+        title.ru: Фон тегов (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
         type: variable-themed-color
         format: hex
         opacity: false
-        allowEmpty: true
-        default-light: '#'
-        default-dark: '#'
+        allowEmpty: false
+        default-light: '#e8eef7'
+        default-dark: '#2a3340'
     -
-        id: tela-tag-color
+        id: tela-tag-color-preset
         title: Tag text color
         title.ru: Цвет текста тегов
+        type: class-select
+        allowEmpty: false
+        default: tela-tag-fg-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-tag-fg-default }
+            - { label: Accent, label.ru: Акцент, value: tela-tag-fg-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-tag-fg-muted }
+            - { label: Warm, label.ru: Тёплый, value: tela-tag-fg-warm }
+            - { label: Cool, label.ru: Холодный, value: tela-tag-fg-cool }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-tag-fg-custom }
+    -
+        id: tela-tag-color-custom
+        title: Tag text color (custom)
+        title.ru: Цвет текста тегов (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
         type: variable-themed-color
         format: hex
         opacity: false
-        allowEmpty: true
-        default-light: '#'
-        default-dark: '#'
+        allowEmpty: false
+        default-light: '#3b4a5c'
+        default-dark: '#c9d4e2'
 
     -
         id: tela-extras-lists
@@ -218,15 +266,31 @@ settings:
         default: 0.075
         format: em
     -
-        id: tela-list-marker-color
+        id: tela-list-marker-preset
         title: Bullet/number color
         title.ru: Цвет маркеров и номеров
+        type: class-select
+        allowEmpty: false
+        default: tela-list-marker-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-list-marker-default }
+            - { label: Accent, label.ru: Акцент, value: tela-list-marker-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-list-marker-muted }
+            - { label: Warm, label.ru: Тёплый, value: tela-list-marker-warm }
+            - { label: Cool, label.ru: Холодный, value: tela-list-marker-cool }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-list-marker-custom }
+    -
+        id: tela-list-marker-custom
+        title: Bullet/number color (custom)
+        title.ru: Цвет маркеров и номеров (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
         type: variable-themed-color
         format: hex
         opacity: false
-        allowEmpty: true
-        default-light: '#'
-        default-dark: '#'
+        allowEmpty: false
+        default-light: '#8a94a6'
+        default-dark: '#8a94a6'
 
     -
         id: tela-extras-code
@@ -242,25 +306,57 @@ settings:
         type: class-toggle
         default: false
     -
-        id: tela-code-bg
+        id: tela-code-bg-preset
         title: Code background
         title.ru: Фон кода
+        type: class-select
+        allowEmpty: false
+        default: tela-code-bg-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-code-bg-default }
+            - { label: Soft accent, label.ru: Мягкий акцент, value: tela-code-bg-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-code-bg-muted }
+            - { label: Warm sand, label.ru: Тёплый песок, value: tela-code-bg-warm }
+            - { label: Cool mist, label.ru: Холодная дымка, value: tela-code-bg-cool }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-code-bg-custom }
+    -
+        id: tela-code-bg-custom
+        title: Code background (custom)
+        title.ru: Фон кода (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
         type: variable-themed-color
         format: hex
         opacity: false
-        allowEmpty: true
-        default-light: '#'
-        default-dark: '#'
+        allowEmpty: false
+        default-light: '#f4f6f8'
+        default-dark: '#1f2630'
     -
-        id: tela-code-color
+        id: tela-code-color-preset
         title: Code text color
         title.ru: Цвет текста кода
+        type: class-select
+        allowEmpty: false
+        default: tela-code-fg-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-code-fg-default }
+            - { label: Accent, label.ru: Акцент, value: tela-code-fg-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-code-fg-muted }
+            - { label: Warm, label.ru: Тёплый, value: tela-code-fg-warm }
+            - { label: Cool, label.ru: Холодный, value: tela-code-fg-cool }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-code-fg-custom }
+    -
+        id: tela-code-color-custom
+        title: Code text color (custom)
+        title.ru: Цвет текста кода (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
         type: variable-themed-color
         format: hex
         opacity: false
-        allowEmpty: true
-        default-light: '#'
-        default-dark: '#'
+        allowEmpty: false
+        default-light: '#2f3b4a'
+        default-dark: '#d4dde8'
     -
         id: tela-code-radius
         title: Code corner radius
@@ -283,25 +379,57 @@ settings:
         type: class-toggle
         default: false
     -
-        id: tela-quote-border
+        id: tela-quote-border-preset
         title: Quote bar color
         title.ru: Цвет полосы цитаты
+        type: class-select
+        allowEmpty: false
+        default: tela-quote-border-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-quote-border-default }
+            - { label: Accent, label.ru: Акцент, value: tela-quote-border-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-quote-border-muted }
+            - { label: Warm, label.ru: Тёплый, value: tela-quote-border-warm }
+            - { label: Cool, label.ru: Холодный, value: tela-quote-border-cool }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-quote-border-custom }
+    -
+        id: tela-quote-border-custom
+        title: Quote bar color (custom)
+        title.ru: Цвет полосы цитаты (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
         type: variable-themed-color
         format: hex
         opacity: false
-        allowEmpty: true
-        default-light: '#'
-        default-dark: '#'
+        allowEmpty: false
+        default-light: '#9db4c8'
+        default-dark: '#5a7086'
     -
-        id: tela-quote-bg
+        id: tela-quote-bg-preset
         title: Quote background
         title.ru: Фон цитаты
+        type: class-select
+        allowEmpty: false
+        default: tela-quote-bg-default
+        options:
+            - { label: Transparent, label.ru: Прозрачный, value: tela-quote-bg-default }
+            - { label: Soft accent, label.ru: Мягкий акцент, value: tela-quote-bg-accent }
+            - { label: Muted, label.ru: Приглушённый, value: tela-quote-bg-muted }
+            - { label: Warm sand, label.ru: Тёплый песок, value: tela-quote-bg-warm }
+            - { label: Cool mist, label.ru: Холодная дымка, value: tela-quote-bg-cool }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-quote-bg-custom }
+    -
+        id: tela-quote-bg-custom
+        title: Quote background (custom)
+        title.ru: Фон цитаты (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
         type: variable-themed-color
         format: hex
         opacity: false
-        allowEmpty: true
-        default-light: '#'
-        default-dark: '#'
+        allowEmpty: false
+        default-light: '#f4f7fa'
+        default-dark: '#232b36'
 
     -
         id: tela-extras-decorations
@@ -319,35 +447,85 @@ settings:
         type: class-toggle
         default: false
     -
-        id: tela-bold-color
+        id: tela-bold-color-preset
         title: Bold color
         title.ru: Цвет жирного текста
+        type: class-select
+        allowEmpty: false
+        default: tela-bold-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-bold-default }
+            - { label: Accent, label.ru: Акцент, value: tela-bold-accent }
+            - { label: Warm, label.ru: Тёплый, value: tela-bold-warm }
+            - { label: Cool, label.ru: Холодный, value: tela-bold-cool }
+            - { label: Rose, label.ru: Пыльная роза, value: tela-bold-rose }
+            - { label: Sage, label.ru: Шалфей, value: tela-bold-sage }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-bold-custom }
+    -
+        id: tela-bold-color-custom
+        title: Bold color (custom)
+        title.ru: Цвет жирного текста (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
         type: variable-themed-color
         format: hex
         opacity: false
-        allowEmpty: true
-        default-light: '#'
-        default-dark: '#'
+        allowEmpty: false
+        default-light: '#3b4a5c'
+        default-dark: '#d4dde8'
     -
-        id: tela-italic-color
+        id: tela-italic-color-preset
         title: Italic color
         title.ru: Цвет курсива
+        type: class-select
+        allowEmpty: false
+        default: tela-italic-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-italic-default }
+            - { label: Accent, label.ru: Акцент, value: tela-italic-accent }
+            - { label: Warm, label.ru: Тёплый, value: tela-italic-warm }
+            - { label: Cool, label.ru: Холодный, value: tela-italic-cool }
+            - { label: Rose, label.ru: Пыльная роза, value: tela-italic-rose }
+            - { label: Sage, label.ru: Шалфей, value: tela-italic-sage }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-italic-custom }
+    -
+        id: tela-italic-color-custom
+        title: Italic color (custom)
+        title.ru: Цвет курсива (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
         type: variable-themed-color
         format: hex
         opacity: false
-        allowEmpty: true
-        default-light: '#'
-        default-dark: '#'
+        allowEmpty: false
+        default-light: '#5a6b80'
+        default-dark: '#a8b8ca'
     -
-        id: tela-highlight-color
+        id: tela-highlight-color-preset
         title: Highlight color
         title.ru: Цвет выделения (==текст==)
+        type: class-select
+        allowEmpty: false
+        default: tela-highlight-default
+        options:
+            - { label: Theme default, label.ru: Как в теме, value: tela-highlight-default }
+            - { label: Yellow, label.ru: Жёлтый, value: tela-highlight-yellow }
+            - { label: Green, label.ru: Зелёный, value: tela-highlight-green }
+            - { label: Blue, label.ru: Голубой, value: tela-highlight-blue }
+            - { label: Rose, label.ru: Розовый, value: tela-highlight-rose }
+            - { label: Custom…, label.ru: Свой цвет…, value: tela-highlight-custom }
+    -
+        id: tela-highlight-color-custom
+        title: Highlight color (custom)
+        title.ru: Цвет выделения (свой)
+        description: Used only when "Custom…" is selected above
+        description.ru: Используется только при выборе «Свой цвет…» выше
         type: variable-themed-color
         format: hex
         opacity: false
-        allowEmpty: true
-        default-light: '#'
-        default-dark: '#'
+        allowEmpty: false
+        default-light: '#fff3b0'
+        default-dark: '#4a4225'
 
     -
         id: tela-extras-active-line
@@ -385,8 +563,6 @@ settings:
 */
 
 /* ============================== Status bar ============================== */
-/* Тот же приём, что в AnuPpuccin (.anp-fixed-status-bar):
-   position: relative растягивает статус-бар на всю ширину окна */
 body.tela-full-status-bar:not(.is-mobile) .status-bar {
   --status-bar-position: relative;
   --status-bar-radius: 0;
@@ -423,12 +599,16 @@ body .cm-table-widget td {
 body .markdown-rendered table th,
 body .cm-table-widget th {
   text-align: var(--tela-table-th-align, center);
-  background-color: var(--tela-table-header-bg, var(--background-primary));
 }
 
 body .markdown-rendered table td,
 body .cm-table-widget td {
   text-align: var(--tela-table-td-align, left);
+}
+
+body.tela-table-header-bg .markdown-rendered table th,
+body.tela-table-header-bg .cm-table-widget th {
+  background-color: var(--background-secondary);
 }
 
 body.tela-table-highlight-rows .markdown-rendered tbody tr:nth-child(even) td,
@@ -439,17 +619,38 @@ body.tela-table-highlight-checkered .markdown-rendered tbody tr:nth-child(even) 
 body.tela-table-highlight-checkered .markdown-rendered tbody tr:nth-child(odd) td:nth-child(odd),
 body.tela-table-highlight-checkered .cm-table-widget tbody tr:nth-child(even) td:nth-child(even),
 body.tela-table-highlight-checkered .cm-table-widget tbody tr:nth-child(odd) td:nth-child(odd) {
-  background-color: var(--tela-table-highlight-color, var(--background-secondary));
+  background-color: var(--tela-table-hl-resolved, var(--background-secondary));
 }
+
+body.tela-table-hl-default { --tela-table-hl-resolved: var(--background-secondary); }
+body.tela-table-hl-accent  { --tela-table-hl-resolved: color-mix(in srgb, var(--interactive-accent) 14%, transparent); }
+body.tela-table-hl-muted   { --tela-table-hl-resolved: var(--background-modifier-hover); }
+body.tela-table-hl-warm    { --tela-table-hl-resolved: color-mix(in srgb, #d9a066 16%, transparent); }
+body.tela-table-hl-cool    { --tela-table-hl-resolved: color-mix(in srgb, #6ea8d8 16%, transparent); }
+body.tela-table-hl-custom  { --tela-table-hl-resolved: var(--tela-table-highlight-color-custom); }
 
 /* ============================== Tags ============================== */
 body a.tag,
 body .tag {
   border-radius: var(--tela-tag-radius, var(--radius-s));
   border-width: var(--tela-tag-border-width, 0);
-  background-color: var(--tela-tag-bg, var(--tag-background));
-  color: var(--tela-tag-color, var(--tag-color));
 }
+
+body.tela-tag-bg-default a.tag, body.tela-tag-bg-default .tag { background-color: var(--tag-background); }
+body.tela-tag-bg-accent  a.tag, body.tela-tag-bg-accent  .tag { background-color: color-mix(in srgb, var(--interactive-accent) 18%, transparent); }
+body.tela-tag-bg-muted   a.tag, body.tela-tag-bg-muted   .tag { background-color: var(--background-modifier-hover); }
+body.tela-tag-bg-warm    a.tag, body.tela-tag-bg-warm    .tag { background-color: color-mix(in srgb, #d9a066 22%, transparent); }
+body.tela-tag-bg-cool    a.tag, body.tela-tag-bg-cool    .tag { background-color: color-mix(in srgb, #6ea8d8 22%, transparent); }
+body.tela-tag-bg-rose    a.tag, body.tela-tag-bg-rose    .tag { background-color: color-mix(in srgb, #d98a9e 22%, transparent); }
+body.tela-tag-bg-sage    a.tag, body.tela-tag-bg-sage    .tag { background-color: color-mix(in srgb, #8fb89a 22%, transparent); }
+body.tela-tag-bg-custom  a.tag, body.tela-tag-bg-custom  .tag { background-color: var(--tela-tag-bg-custom); }
+
+body.tela-tag-fg-default a.tag, body.tela-tag-fg-default .tag { color: var(--tag-color); }
+body.tela-tag-fg-accent  a.tag, body.tela-tag-fg-accent  .tag { color: var(--interactive-accent); }
+body.tela-tag-fg-muted   a.tag, body.tela-tag-fg-muted   .tag { color: var(--text-muted); }
+body.tela-tag-fg-warm    a.tag, body.tela-tag-fg-warm    .tag { color: #b07a3c; }
+body.tela-tag-fg-cool    a.tag, body.tela-tag-fg-cool    .tag { color: #4a80b0; }
+body.tela-tag-fg-custom  a.tag, body.tela-tag-fg-custom  .tag { color: var(--tela-tag-color-custom); }
 
 /* ============================== Lists ============================== */
 body.tela-list-styling {
@@ -461,54 +662,69 @@ body.tela-list-styling .cm-content li {
   margin-block: var(--tela-list-spacing, 0.075em);
 }
 
-body.tela-list-styling {
-  --list-marker-color: var(--tela-list-marker-color, var(--text-faint));
-}
+body.tela-list-marker-default { --list-marker-color: var(--text-faint); }
+body.tela-list-marker-accent  { --list-marker-color: var(--interactive-accent); }
+body.tela-list-marker-muted   { --list-marker-color: var(--text-muted); }
+body.tela-list-marker-warm    { --list-marker-color: #b07a3c; }
+body.tela-list-marker-cool    { --list-marker-color: #4a80b0; }
+body.tela-list-marker-custom  { --list-marker-color: var(--tela-list-marker-custom); }
 
 /* ============================== Code ============================== */
-body.tela-code-colors .markdown-rendered code,
-body.tela-code-colors .cm-inline-code,
-body.tela-code-colors pre {
-  background-color: var(--tela-code-bg, var(--code-background));
-  color: var(--tela-code-color, var(--code-normal));
-}
-
 body.tela-code-colors code,
 body.tela-code-colors pre {
   border-radius: var(--tela-code-radius, var(--radius-s));
 }
 
+body.tela-code-bg-default .markdown-rendered code,
+body.tela-code-bg-default .cm-inline-code,
+body.tela-code-bg-default pre { background-color: var(--code-background); }
+
+body.tela-code-bg-accent .markdown-rendered code,
+body.tela-code-bg-accent .cm-inline-code,
+body.tela-code-bg-accent pre { background-color: color-mix(in srgb, var(--interactive-accent) 12%, var(--background-primary)); }
+
+body.tela-code-bg-muted .markdown-rendered code,
+body.tela-code-bg-muted .cm-inline-code,
+body.tela-code-bg-muted pre { background-color: var(--background-modifier-hover); }
+
+body.tela-code-bg-warm .markdown-rendered code,
+body.tela-code-bg-warm .cm-inline-code,
+body.tela-code-bg-warm pre { background-color: color-mix(in srgb, #d9a066 14%, var(--background-primary)); }
+
+body.tela-code-bg-cool .markdown-rendered code,
+body.tela-code-bg-cool .cm-inline-code,
+body.tela-code-bg-cool pre { background-color: color-mix(in srgb, #6ea8d8 14%, var(--background-primary)); }
+
+body.tela-code-bg-custom .markdown-rendered code,
+body.tela-code-bg-custom .cm-inline-code,
+body.tela-code-bg-custom pre { background-color: var(--tela-code-bg-custom); }
+
+body.tela-code-fg-default .markdown-rendered code,
+body.tela-code-fg-default .cm-inline-code,
+body.tela-code-fg-default pre { color: var(--code-normal); }
+
+body.tela-code-fg-accent .markdown-rendered code,
+body.tela-code-fg-accent .cm-inline-code,
+body.tela-code-fg-accent pre { color: var(--interactive-accent); }
+
+body.tela-code-fg-muted .markdown-rendered code,
+body.tela-code-fg-muted .cm-inline-code,
+body.tela-code-fg-muted pre { color: var(--text-muted); }
+
+body.tela-code-fg-warm .markdown-rendered code,
+body.tela-code-fg-warm .cm-inline-code,
+body.tela-code-fg-warm pre { color: #b07a3c; }
+
+body.tela-code-fg-cool .markdown-rendered code,
+body.tela-code-fg-cool .cm-inline-code,
+body.tela-code-fg-cool pre { color: #4a80b0; }
+
+body.tela-code-fg-custom .markdown-rendered code,
+body.tela-code-fg-custom .cm-inline-code,
+body.tela-code-fg-custom pre { color: var(--tela-code-color-custom); }
+
 /* ============================== Quotes ============================== */
-body.tela-quote-styling .markdown-rendered blockquote,
-body.tela-quote-styling .cm-content blockquote {
-  border-color: var(--tela-quote-border, var(--background-modifier-border));
-  background-color: var(--tela-quote-bg, transparent);
-}
-
-/* ============================== Decorations ============================== */
-body.tela-decorations {
-  --bold-color: var(--tela-bold-color, var(--text-accent));
-  --italic-color: var(--tela-italic-color, var(--text-accent));
-}
-
-body.tela-decorations .markdown-rendered mark,
-body.tela-decorations .cm-content mark {
-  background-color: var(--tela-highlight-color, var(--text-highlight-bg));
-}
-
-/* ============================== Active line ============================== */
-body.tela-active-line-highlight .cm-active {
-  background-color: color-mix(in srgb, var(--background-secondary) 60%, transparent);
-}
-
-body.tela-active-line-border .cm-active {
-  box-shadow: inset 3px 0 0 var(--background-modifier-border);
-  border-radius: 2px;
-}
-
-/* ============================== Embeds & images ============================== */
-body .markdown-embed,
-body .internal-embed img,
-body .markdown-rendered img {
-  border-radius: var(--tela-embed-radius, var(--radius-s));
-}
+body.tela-quote-border-default .markdown-rendered blockquote,
+body.tela-quote-border-default .cm-content blockquote { border-color: var(--background-modifier-border); }
+body.tela-quote-border-accent .markdown-rendered blockquote,
+body.tela-quote-border-accent .cm-content blockquote { border-color: var(--interactive-accent);
