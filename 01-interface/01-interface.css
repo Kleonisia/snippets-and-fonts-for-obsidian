@@ -490,6 +490,25 @@ a.external-link[href^="file:///"] {
   &.internal-link::before {
     margin-right: var(--size-4-1);
   }
+
+  /* Keep attachment links on the list baseline and let long names wrap. */
+  .markdown-rendered :is(li:not(.task-list-item), li:not(.task-list-item) > p) > &.internal-link:not(:has(> *)) {
+    display: inline-grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    justify-content: normal;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    padding-block: 0;
+    margin: 0;
+    line-height: inherit;
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    &::before {
+      height: 1lh;
+    }
+  }
 }
 
 a.external-link[href^="file:///"] {
